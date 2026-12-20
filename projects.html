@@ -114,13 +114,43 @@ html.js-motion .statrow.in .stat:nth-child(3){transition-delay:.24s}
 .stat b{display:block;font-family:'Space Grotesk','JetBrains Mono',monospace;font-size:1.9rem;line-height:1.1;color:var(--acc)}
 .stat>span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:rgba(var(--ink-rgb),.7)}
 </style>
+
+<style id="navfix">
+/* mobile nav + theme control in the nav bar */
+.navbtn{display:none;background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:6px 10px;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;line-height:1.2}
+.navbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.themewrap{display:inline-flex;align-items:center;position:relative}
+.themebox{position:relative;display:inline-flex}
+.themebtn{background:var(--ink);color:var(--paper);border:none;padding:6px 10px;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--acc);line-height:1.2;white-space:nowrap}
+.themebtn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.themepanel{position:absolute;top:calc(100% + 12px);right:0;min-width:172px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(var(--acc-rgb),.35);padding:8px;flex-direction:column;gap:4px;z-index:1000}
+.themepanel[hidden]{display:none}
+.mnav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;background:var(--card);border-bottom:1.5px solid var(--ink);box-shadow:0 14px 26px rgba(0,0,0,.22);z-index:895}
+.mnav.open{display:flex}
+.mnav a{display:block;padding:15px var(--gx);color:var(--ink);border-bottom:1px solid rgba(var(--ink-rgb),.14);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-decoration:none}
+.mnav a:last-child{border-bottom:none}
+.mnav a.cta{color:var(--acc);font-weight:700}
+.mnav a:active{background:rgba(var(--ink-rgb),.06)}
+@media(max-width:900px){.hl{display:none}.hlc{display:none}.navbtn{display:inline-flex;align-items:center}}
+@media(max-width:380px){nav{font-size:10px !important}nav>div{gap:6px !important}nav a,nav button{white-space:nowrap}.navbtn{padding:5px 7px}.themebtn{padding:5px 7px}.mnav a{padding:13px var(--gx)}}
+</style>
 </head>
 <body>
 <a class="skiplink" href="#main">SKIP TO CONTENT</a>
 <nav data-screen-label="Nav" style="position:fixed;top:0;left:0;right:0;z-index:890;display:flex;justify-content:space-between;align-items:center;padding:14px var(--gx);background:rgba(var(--paper-rgb),.92);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em">
   <a href="index.html" style="color:var(--ink);font-weight:700">YOUSSOF AHMED ALY</a>
   <div style="display:flex;gap:clamp(12px,2vw,24px);align-items:center">
-    <a class="hl" href="index.html" style="color:var(--ink)">HOME</a><a class="hl" href="projects.html" aria-current="page" style="color:var(--acc)">PROJECTS</a><a href="https://github.com/Dolphiny-1412" target="_blank" rel="noopener" style="color:var(--ink)">GITHUB ↗</a><a href="youssof-cv-final.pdf" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">CV ↗</a><a href="index.html#contact" style="background:var(--ink);color:var(--paper);padding:8px 16px">CONTACT ▸</a>
+    <a class="hl" href="index.html">HOME</a><a class="hl" href="projects.html" aria-current="page">PROJECTS</a>
+    <a class="hlc" href="https://github.com/Dolphiny-1412" target="_blank" rel="noopener" style="color:var(--ink)">GITHUB ↗</a><span id="themewrap" class="themewrap"></span>
+    <a href="youssof-cv-final.pdf" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">CV ↗</a>
+    <a class="hlc" href="index.html#contact" style="background:var(--ink);color:var(--paper);padding:8px 16px">CONTACT ▸</a>
+    <button id="navtoggle" class="navbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">MENU ▸</button>
+  </div>
+  <div id="mnav" class="mnav">
+    <a href="index.html">HOME</a><a href="projects.html" aria-current="page">PROJECTS</a>
+    <a href="https://github.com/Dolphiny-1412" target="_blank" rel="noopener">GITHUB ↗</a>
+    <a href="youssof-cv-final.pdf" target="_blank" rel="noopener">CV ↗</a>
+    <a class="cta" href="index.html#contact">CONTACT ▸</a>
   </div>
 </nav>
 <main id="main" style="padding:15vh var(--gx) 8vh;box-sizing:border-box">
@@ -251,20 +281,20 @@ R.setProperty('--ink-rgb',rgb(cur.ink));R.setProperty('--acc-rgb',rgb(cur.acc));
 try{localStorage.setItem('pf-theme2',k)}catch(e){}
 document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeBtn===k))});}
 window.addEventListener('DOMContentLoaded',function(){
-var box=document.createElement('div');
-box.style.cssText="position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:960;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em";
-var panel=document.createElement('div');panel.hidden=true;
-panel.style.cssText='background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(var(--acc-rgb),.35);padding:8px;margin-bottom:8px;flex-direction:column;gap:4px';
+var box=document.createElement('div');box.className='themebox';
+var panel=document.createElement('div');panel.hidden=true;panel.className='themepanel';
 Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.themeBtn=k;
 b.style.cssText='display:flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1.5px solid transparent;padding:6px 8px;font:inherit;letter-spacing:inherit;cursor:pointer;text-align:left;width:100%';
 b.innerHTML='<span style="display:inline-flex;border:1px solid var(--ink)"><i style="width:10px;height:14px;background:'+T[k].paper+'"></i><i style="width:10px;height:14px;background:'+T[k].acc+'"></i><i style="width:10px;height:14px;background:'+T[k].acc2+'"></i></span>'+T[k].n.toUpperCase();
 b.onclick=function(){apply(k)};panel.appendChild(b)});
-var t=document.createElement('button');t.type='button';t.textContent='◐ THEME';t.setAttribute('aria-expanded','false');
-t.style.cssText='background:var(--ink);color:var(--paper);border:none;padding:10px 14px;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--acc)';
-t.onclick=function(){var open=panel.hidden;panel.hidden=!open;panel.style.display=open?'flex':'none';t.setAttribute('aria-expanded',String(open))};
-var mqT=window.matchMedia('(max-width:600px)');function fitT(){if(mqT.matches){t.textContent='\u25D0';t.style.padding='10px 12px';t.setAttribute('aria-label','Theme')}else{t.textContent='\u25D0 THEME';t.style.padding='10px 14px';t.removeAttribute('aria-label')}}fitT();if(mqT.addEventListener)mqT.addEventListener('change',fitT);
+var t=document.createElement('button');t.type='button';t.className='themebtn';t.textContent='◐ THEME';t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Theme');
+t.onclick=function(){var open=panel.hidden;panel.hidden=!open;panel.style.display=open?'flex':'none';t.setAttribute('aria-expanded',String(open));
+if(open){var mp=document.getElementById('mnav');if(mp)mp.classList.remove('open');var nb=document.getElementById('navtoggle');if(nb)nb.setAttribute('aria-expanded','false')}};
+var mqT=window.matchMedia('(max-width:600px)');function fitT(){if(mqT.matches){t.textContent='\u25D0';t.setAttribute('aria-label','Theme')}else{t.textContent='\u25D0 THEME';t.setAttribute('aria-label','Theme')}}fitT();if(mqT.addEventListener)mqT.addEventListener('change',fitT);
 panel.style.display='none';
-box.appendChild(panel);box.appendChild(t);document.body.appendChild(box);
+box.appendChild(panel);box.appendChild(t);
+var host=document.getElementById('themewrap');
+if(host){host.appendChild(box)}else{document.body.appendChild(box)}
 var s='dusk';try{s=localStorage.getItem('pf-theme2')||s}catch(e){}apply(T[s]?s:'dusk');});
 })();
 </script>
@@ -398,6 +428,30 @@ function f(t){if(t0===null)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3)
 requestAnimationFrame(f)}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');el.querySelectorAll('.cu').forEach(count);io.unobserve(el)})},{threshold:.25});
 document.querySelectorAll('.shot,.statrow').forEach(function(el){io.observe(el)});
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById('navtoggle'), panel=document.getElementById('mnav');
+  function closeMenu(){ if(panel){panel.classList.remove('open')} if(btn){btn.setAttribute('aria-expanded','false')} }
+  function closeTheme(){
+    var tp=document.querySelector('.themepanel');
+    if(tp&&!tp.hidden){tp.hidden=true;tp.style.display='none';var tb=document.querySelector('.themebtn');if(tb)tb.setAttribute('aria-expanded','false')}
+  }
+  if(btn&&panel){
+    btn.addEventListener('click',function(){
+      var open=!panel.classList.contains('open');
+      if(open){closeTheme()}
+      panel.classList.toggle('open',open);
+      btn.setAttribute('aria-expanded',String(open));
+    });
+    panel.addEventListener('click',function(e){ if(e.target.closest('a'))closeMenu(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'){closeMenu();closeTheme()} });
+    var mq=window.matchMedia('(min-width:901px)');
+    var onMq=function(){ if(mq.matches)closeMenu(); };
+    if(mq.addEventListener)mq.addEventListener('change',onMq); else if(mq.addListener)mq.addListener(onMq);
+  }
 })();
 </script>
 </body>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>All projects — Youssof Ahmed Aly</title>
-<meta name="description" content="All projects by Youssof Ahmed Aly: cybersecurity, machine learning, systems and games.">
-<meta property="og:title" content="All projects — Youssof Ahmed Aly">
-<meta property="og:description" content="Projects across AI/ML, cybersecurity, systems programming and games.">
+<title>All Projects — Youssof Ahmed Aly</title>
+<meta name="description" content="Ten projects by Youssof Ahmed Aly across application security, network traffic analysis, applied cryptography, biometric ML, Arabic NLP, HPC, and systems.">
+<meta property="og:title" content="All Projects — Youssof Ahmed Aly">
+<meta property="og:description" content="Ten projects across cybersecurity, application security, applied ML, HPC, and systems engineering.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dolphiny-1412.github.io/projects.html">
 <meta name="twitter:card" content="summary">
@@ -17,456 +17,605 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-html{overflow-x:hidden}body{overflow-x:clip}
-body{background-image:linear-gradient(rgba(var(--acc2-rgb),.08) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--acc2-rgb),.08) 1px,transparent 1px);background-size:28px 28px}
+:root{--paper:#15112B;--card:#1F1940;--card2:#191436;--ink:#F1ECFF;--acc:#FF6AC1;--acc2:#9D8CFF;--accl:#FF6AC1;--ink-rgb:241,236,255;--acc-rgb:255,106,193;--acc2-rgb:157,140,255;--paper-rgb:21,17,43;--gx:56px}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',Helvetica,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{overflow-x:clip;background-image:linear-gradient(rgba(var(--acc2-rgb),.08) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--acc2-rgb),.08) 1px,transparent 1px);background-size:28px 28px}
 a{color:var(--acc);text-decoration:none;transition:color .2s}
 a:hover{color:var(--acc2)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 ::selection{background:var(--acc);color:var(--paper)}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
-@media(max-width:820px){.avail{display:none}}
-nav{padding-top:calc(14px + env(safe-area-inset-top,0px)) !important}
-:root{--paper:#15112B;--card:#1F1940;--card2:#191436;--ink:#F1ECFF;--acc:#FF6AC1;--acc2:#9D8CFF;--accl:#FF6AC1;--ink-rgb:241,236,255;--acc-rgb:255,106,193;--acc2-rgb:157,140,255;--paper-rgb:21,17,43}
-html,body{transition:background-color .35s,color .35s}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition:none !important}}
+[id]{scroll-margin-top:96px}
 
-.arc{border-bottom:1.5px solid rgba(var(--ink-rgb),.2)}
-.arc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(180px,1.1fr) 2fr 150px 24px;gap:16px;align-items:start;padding:28px 4px;font-size:.95rem}
-.arc summary::-webkit-details-marker{display:none}
-.arc summary:hover .at{color:var(--acc)}
-.arc summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.arc .ac{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--acc2)}
-.arc .at{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.15}
-.arc .ao{color:rgba(var(--ink-rgb),.7);line-height:1.5}
-.arc .ak{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;border:1.5px solid var(--ink);padding:4px 8px;width:fit-content}
-.arc .ax{font-family:'JetBrains Mono',monospace;font-size:18px;text-align:center;transition:transform .2s}
-.arc[open] .ax{transform:rotate(45deg)}
-.arc .ab{padding:4px 4px 26px 80px}
-.chip{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;cursor:pointer}
-.chip span{opacity:.55}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media(max-width:820px){.hl{display:none}.arc summary{grid-template-columns:48px 1fr 24px}.arc .ao,.arc .ak{display:none}.arc .ab{padding-left:4px}}
-
-@media(max-width:900px){.pcard{position:relative !important;top:auto !important;min-height:0 !important;padding:12vh var(--gx) 8vh !important}}
-[id]{scroll-margin-top:72px}
-.cur{display:inline-block;width:0;position:relative}
-.cur::after{content:"";position:absolute;left:.06em;bottom:-1.5px;width:.52em;height:.09em;background:var(--acc2);animation:blink 1s step-end infinite}
-.ic{width:1.15em;height:1.15em;fill:currentColor;flex:none}
-.ib{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);padding:3px 7px;min-height:26px;cursor:default;color:var(--ink)}
-.ib .ic{width:17px;height:17px}
-.ib.tx{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;padding:3px 10px}
-.ib[data-n]::after{content:attr(data-n);position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:var(--ink);color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;padding:4px 8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30}
-.ib[data-n]:hover::after,.ib[data-n]:focus::after{opacity:1}
-#mq1 .ic{width:1.45em;height:1.45em}
-.mi{display:inline-flex;align-items:center}
-div[style*="flex-direction:column"]{gap:0 !important}
-:root{--gx:56px}
-@media(max-width:820px){:root{--gx:28px}}
-.arc:target{box-shadow:-4px 0 0 var(--acc)}
-.shot{max-width:780px;margin:28px 0 0;border:1.5px solid var(--ink);background:var(--card);grid-column:1/-1}
-.shot img{display:block;width:100%;height:auto}
-.shot figcaption{padding:10px 14px;border-top:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(var(--ink-rgb),.7)}
-.arc summary .at{transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
-.arc summary:hover .at{transform:translateX(8px)}
-.arc summary .ak{transition:background .25s,color .25s}
-.arc summary:hover .ak,.arc[open] summary .ak{background:var(--ink);color:var(--paper)}
-.arc summary .ac{transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
-.arc summary:hover .ac{transform:translateX(4px);color:var(--acc)}
-html.js .arc{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
-html.js .arc.in{opacity:1;transform:none}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-html.js main>:not(#arclist){animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-html.js main>:nth-child(2){animation-delay:.08s}html.js main>:nth-child(3){animation-delay:.16s}html.js main>:nth-child(4){animation-delay:.24s}html.js main>:nth-child(5){animation-delay:.32s}
-.pjb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px;padding:0 4px 28px 84px !important}
-.xbtn{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;cursor:pointer}
-.xbtn:hover{background:var(--ink);color:var(--paper)}
-@media(max-width:820px){.pjb{grid-template-columns:1fr;padding-left:4px !important}.arc .at{display:block}}
-@media(max-width:400px){nav{font-size:10px !important;letter-spacing:.06em !important}nav>div{gap:10px !important}}
-div:has(>.ib){row-gap:2px !important;padding-bottom:2px}
-.ib svg.ic{fill:var(--ink)}
-div.kv{display:grid;grid-template-columns:112px minmax(0,1fr);margin-bottom:28px}
-.kl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--acc2)}
-.kc{min-width:0}
-.lk{display:block;width:fit-content;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:5px}
-.lk:hover{color:var(--acc)}
-.lt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.55)}
-@media(max-width:820px){div.kv{grid-template-columns:1fr}}
-.arc .ak{margin-top:3px}
-.skiplink{position:fixed;top:-80px;left:16px;z-index:995;background:var(--ink);color:var(--paper);padding:10px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;transition:top .2s}
+.skiplink{position:fixed;top:-80px;left:16px;z-index:995;background:var(--ink);color:var(--paper);padding:12px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;transition:top .2s}
 .skiplink:focus{top:16px;color:var(--paper)}
-</style>
-<style id="demo-motion">
-@media (prefers-reduced-motion:no-preference){
-html.js-motion .shot{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
-html.js-motion .shot.in{opacity:1;transform:none}
-html.js-motion .shot img{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.2,.8,.2,1) .15s}
-html.js-motion .shot.in img{clip-path:inset(0 0 0 0)}
-html.js-motion .shot figcaption{opacity:0;transition:opacity .6s ease .9s}
-html.js-motion .shot.in figcaption{opacity:1}
-html.js-motion .statrow .stat{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
-html.js-motion .statrow.in .stat{opacity:1;transform:none}
-html.js-motion .statrow.in .stat:nth-child(2){transition-delay:.12s}
-html.js-motion .statrow.in .stat:nth-child(3){transition-delay:.24s}
-}
-.statrow{display:flex;gap:14px;flex-wrap:wrap;grid-column:1/-1;margin-top:16px}
-.stat{border:1.5px solid var(--ink);background:var(--card);padding:12px 18px;min-width:150px}
-.stat b{display:block;font-family:'Space Grotesk','JetBrains Mono',monospace;font-size:1.9rem;line-height:1.1;color:var(--acc)}
-.stat>span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:rgba(var(--ink-rgb),.7)}
-</style>
 
-<style id="navfix">
-/* mobile nav + theme control in the nav bar */
-.navbtn{display:none;background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:6px 10px;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;line-height:1.2}
-.navbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:890;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) var(--gx) 12px;background:rgba(var(--paper-rgb),.93);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em}
+.topnav .brand{color:var(--ink);font-weight:700;padding:8px 0}
+.navlinks{display:flex;gap:clamp(12px,1.8vw,22px);align-items:center}
+.navlinks a.hl{color:var(--ink);padding:8px 2px}
+.navlinks a.hl:hover,.navlinks a.hl[aria-current="page"]{color:var(--acc)}
+.navcv{color:var(--acc);font-weight:700;padding:8px 6px;display:inline-flex;align-items:center}
+.navcta{background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700;display:inline-flex;align-items:center;box-shadow:3px 3px 0 var(--acc);transition:transform .15s,background .2s}
+.navcta:hover{background:var(--acc);color:var(--paper);transform:translate(-1px,-1px)}
+.navbtn{display:none;background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:10px 14px;min-height:44px;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;line-height:1.2;align-items:center}
 .themewrap{display:inline-flex;align-items:center;position:relative}
 .themebox{position:relative;display:inline-flex}
-.themebtn{background:var(--ink);color:var(--paper);border:none;padding:6px 10px;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--acc);line-height:1.2;white-space:nowrap}
-.themebtn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-.themepanel{position:absolute;top:calc(100% + 12px);right:0;min-width:172px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(var(--acc-rgb),.35);padding:8px;flex-direction:column;gap:4px;z-index:1000}
+.themebtn{background:transparent;color:var(--ink);border:1.5px solid rgba(var(--ink-rgb),.7);padding:8px 12px;font:inherit;letter-spacing:inherit;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s,background .2s}
+.themebtn:hover{border-color:var(--acc);color:var(--acc);background:rgba(var(--acc-rgb),.08)}
+.themepanel{position:absolute;top:calc(100% + 12px);right:0;min-width:184px;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(var(--acc-rgb),.35);padding:8px;flex-direction:column;gap:4px;z-index:1000}
 .themepanel[hidden]{display:none}
-.mnav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;background:var(--card);border-bottom:1.5px solid var(--ink);box-shadow:0 14px 26px rgba(0,0,0,.22);z-index:895}
+.themepanel button[aria-pressed="true"]{border-color:var(--acc) !important;background:rgba(var(--acc-rgb),.12) !important}
+.mnav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;background:var(--card);border-bottom:1.5px solid var(--ink);box-shadow:0 14px 26px rgba(0,0,0,.28);z-index:895}
 .mnav.open{display:flex}
-.mnav a{display:block;padding:15px var(--gx);color:var(--ink);border-bottom:1px solid rgba(var(--ink-rgb),.14);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-decoration:none}
+.mnav a{display:flex;align-items:center;min-height:46px;padding:0 var(--gx);color:var(--ink);border-bottom:1px solid rgba(var(--ink-rgb),.14);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em}
 .mnav a:last-child{border-bottom:none}
 .mnav a.cta{color:var(--acc);font-weight:700}
-.mnav a:active{background:rgba(var(--ink-rgb),.06)}
-@media(max-width:900px){.hl{display:none}.hlc{display:none}.navbtn{display:inline-flex;align-items:center}}
-@media(max-width:380px){nav{font-size:10px !important}nav>div{gap:6px !important}nav a,nav button{white-space:nowrap}.navbtn{padding:5px 7px}.themebtn{padding:5px 7px}.mnav a{padding:13px var(--gx)}}
+
+.chip,.xbtn{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:10px 15px;min-height:42px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .18s,color .18s,border-color .18s}
+.chip span{opacity:.75}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed="true"],.xbtn[aria-pressed="true"],.xbtn:hover{background:var(--ink);color:var(--paper)}
+
+.arc{border-bottom:1.5px solid rgba(var(--ink-rgb),.22)}
+.arc:target{box-shadow:-4px 0 0 var(--acc)}
+.arc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(200px,1.2fr) 2fr 150px 28px;gap:16px;align-items:start;padding:26px 4px;font-size:.95rem}
+.arc summary::-webkit-details-marker{display:none}
+.arc summary:hover .at{color:var(--acc);transform:translateX(6px)}
+.arc summary:hover .ak,.arc[open] summary .ak{background:var(--ink);color:var(--paper)}
+.arc summary:hover .ac{color:var(--acc)}
+.arc .ac{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--acc2);transition:color .2s}
+.arc .at{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2;transition:transform .25s ease,color .2s}
+.arc .ao{color:rgba(var(--ink-rgb),.74);line-height:1.55}
+.arc .ak{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;border:1.5px solid var(--ink);padding:4px 8px;width:fit-content;margin-top:2px;transition:background .2s,color .2s}
+.arc .ax{font-family:'JetBrains Mono',monospace;font-size:18px;text-align:center;transition:transform .22s ease}
+.arc[open] .ax{transform:rotate(45deg)}
+
+.fbadge{display:inline-block;margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--acc);font-weight:500;white-space:nowrap}
+code.icod{font-family:'JetBrains Mono',monospace;font-size:.88em;background:rgba(var(--acc2-rgb),.16);border:1px solid rgba(var(--ink-rgb),.2);padding:1px 5px;color:var(--ink)}
+
+.pjb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:44px;padding:6px 4px 32px 80px}
+div.kv{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;margin-bottom:22px}
+.kl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--acc2);padding-top:3px}
+.kc{min-width:0}
+.ib.tx{display:inline-flex;align-items:center;border:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;padding:5px 10px;color:var(--ink)}
+.lk{display:inline-flex;align-items:center;min-height:40px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:5px;margin-right:20px}
+.lk:hover{color:var(--acc)}
+.lt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.72)}
+
+.shot{max-width:780px;margin:14px 0 0;border:1.5px solid var(--ink);background:var(--card);grid-column:1/-1;overflow:hidden;transition:box-shadow .2s}
+.shot:hover{box-shadow:5px 5px 0 rgba(var(--acc-rgb),.32)}
+.shot img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;object-position:top;background:#0e0c1e;cursor:zoom-in;transition:transform .28s ease}
+.shot img:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.shot:hover img{transform:scale(1.01)}
+.shot figcaption{padding:10px 14px;border-top:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:rgba(var(--ink-rgb),.78)}
+
+.shotgrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.shotgrid .shot{margin:0;max-width:none;grid-column:auto;display:flex;flex-direction:column}
+.shotgrid .shot img{max-height:360px;flex:1;background:#ffffff}
+
+/* Smooth fade/scale lightbox */
+.lb{position:fixed;inset:0;z-index:1100;background:rgba(10,8,20,.9);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.lb[hidden]{display:none}
+.lb.open{opacity:1;pointer-events:auto}
+.lb-box{max-width:min(1120px,96vw);max-height:92vh;display:flex;flex-direction:column;border:1.5px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--acc);transform:scale(.96);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.lb.open .lb-box{transform:scale(1)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em}
+.lb-close{background:var(--ink);color:var(--paper);border:none;min-height:36px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+.lb-box img{display:block;max-width:100%;max-height:calc(92vh - 58px);object-fit:contain;background:#0e0c1e}
+
+.statrow{display:flex;gap:14px;flex-wrap:wrap;grid-column:1/-1;margin-top:8px}
+.stat{border:1.5px solid var(--ink);background:var(--card);padding:12px 18px;min-width:155px}
+.stat b{display:block;font-family:'Space Grotesk','JetBrains Mono',monospace;font-size:1.85rem;line-height:1.1;color:var(--acc)}
+.stat>span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:rgba(var(--ink-rgb),.72)}
+
+@media(max-width:900px){
+  :root{--gx:24px}
+  .hl,.hlc{display:none !important}
+  .navbtn{display:inline-flex}
+  .themebtn{min-width:44px;min-height:44px;padding:0 12px}
+  .navcv{min-height:44px;padding:0 10px}
+  .arc summary{grid-template-columns:48px 1fr 24px;padding:22px 2px}
+  .arc .ao,.arc .ak{display:none}
+  .pjb{grid-template-columns:1fr;gap:24px;padding:6px 2px 28px}
+  div.kv{grid-template-columns:1fr;gap:6px}
+  .shotgrid{grid-template-columns:1fr}
+  .shotgrid .shot img{max-height:420px}
+  .chip,.xbtn,.lk{min-height:44px}
+}
+@media(max-width:420px){
+  .topnav{font-size:10px;letter-spacing:.08em}
+  .navlinks{gap:8px}
+  .themepanel{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));right:16px;left:auto}
+}
 </style>
 </head>
 <body>
 <a class="skiplink" href="#main">SKIP TO CONTENT</a>
-<nav data-screen-label="Nav" style="position:fixed;top:0;left:0;right:0;z-index:890;display:flex;justify-content:space-between;align-items:center;padding:14px var(--gx);background:rgba(var(--paper-rgb),.92);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em">
-  <a href="index.html" style="color:var(--ink);font-weight:700">YOUSSOF AHMED ALY</a>
-  <div style="display:flex;gap:clamp(12px,2vw,24px);align-items:center">
-    <a class="hl" href="index.html">HOME</a><a class="hl" href="projects.html" aria-current="page">PROJECTS</a>
-    <a class="hlc" href="https://github.com/Dolphiny-1412" target="_blank" rel="noopener" style="color:var(--ink)">GITHUB ↗</a><span id="themewrap" class="themewrap"></span>
-    <a href="youssof-cv-final.pdf" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">CV ↗</a>
-    <a class="hlc" href="index.html#contact" style="background:var(--ink);color:var(--paper);padding:8px 16px">CONTACT ▸</a>
+
+<nav class="topnav" aria-label="Primary navigation">
+  <a class="brand" href="index.html">YOUSSOF AHMED ALY</a>
+  <div class="navlinks">
+    <a class="hl" href="index.html">HOME</a>
+    <a class="hl" href="projects.html" aria-current="page">PROJECTS</a>
+    <a class="hlc" href="https://github.com/Dolphiny-1412" target="_blank" rel="noopener" style="color:var(--ink)">GITHUB ↗</a>
+    <span id="themewrap" class="themewrap"></span>
+    <a class="navcv" href="Youssof-Ahmed-Aly-CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+    <a class="hlc navcta" href="index.html#contact">CONTACT ▸</a>
     <button id="navtoggle" class="navbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">MENU ▸</button>
   </div>
   <div id="mnav" class="mnav">
-    <a href="index.html">HOME</a><a href="projects.html" aria-current="page">PROJECTS</a>
+    <a href="index.html">HOME</a>
+    <a href="projects.html" aria-current="page">PROJECTS</a>
     <a href="https://github.com/Dolphiny-1412" target="_blank" rel="noopener">GITHUB ↗</a>
-    <a href="youssof-cv-final.pdf" target="_blank" rel="noopener">CV ↗</a>
+    <a href="Youssof-Ahmed-Aly-CV.pdf" target="_blank" rel="noopener">CV PDF ↗</a>
     <a class="cta" href="index.html#contact">CONTACT ▸</a>
   </div>
 </nav>
-<main id="main" style="padding:15vh var(--gx) 8vh;box-sizing:border-box">
-  <a href="index.html#projects" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--ink);border-bottom:1.5px solid var(--acc);display:inline-block;margin-bottom:3vh">← BACK TO FEATURED PROJECTS</a>
-  <div style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--acc2);margin-bottom:3vh"><span style="border:1.5px solid var(--acc2);padding:4px 10px">FIG. P</span><span>ALL PROJECTS</span></div>
-  <h1 style="margin:0 0 3vh;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.4rem,7vw,5rem);line-height:1;letter-spacing:-.03em">All <span style="color:var(--acc)">projects</span></h1>
-  <p style="max-width:520px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.7);margin:0 0 4vh">Thirteen builds. Open any row for the details.</p>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:3vh">
-    <div role="group" aria-label="Filter projects" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="chip" data-filter="all" aria-pressed="true">ALL <span>13</span></button><button type="button" class="chip" data-filter="cyber" aria-pressed="false">CYBERSECURITY <span>3</span></button><button type="button" class="chip" data-filter="ml" aria-pressed="false">ML <span>5</span></button><button type="button" class="chip" data-filter="systems" aria-pressed="false">SYSTEMS <span>3</span></button><button type="button" class="chip" data-filter="games" aria-pressed="false">GAMES <span>2</span></button></div>
-    <div style="display:flex;gap:8px"><button type="button" class="xbtn" id="expand">EXPAND ALL</button><button type="button" class="xbtn" id="collapse">COLLAPSE ALL</button></div>
-  </div>
-  <div id="arclist" style="border-top:1.5px solid var(--ink)">
-    <details class="arc" id="privgrad" data-cat="ml">
-      <summary><span class="ac">P.01</span><span class="at">AI-Driven HPC Cluster Scheduler <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--acc);font-weight:400;white-space:nowrap">★ FEATURED</span></span><span class="ao">PPO agent that learns where to place HPC jobs.</span><span class="ak">ML / RL</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">A scheduling platform for an HPC cluster. A PPO reinforcement-learning agent learns job-placement policies, aiming to cut waiting time and raise node utilisation.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ AGENT</span> — PPO (Stable-Baselines3) in a gym-style cluster environment</div><div><span style="color:var(--acc2)">▸ PLATFORM</span> — scheduler core, FastAPI REST API, Celery + Redis</div><div><span style="color:var(--acc2)">▸ DASHBOARD</span> — React + TypeScript</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Graduation project · team of 5</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span aria-label="FastAPI" class="ib" data-n="FastAPI" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"></path></svg></span><span aria-label="Celery" class="ib" data-n="Celery" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M2.303 0A2.298 2.298 0 0 0 0 2.303v19.394A2.298 2.298 0 0 0 2.303 24h19.394A2.298 2.298 0 0 0 24 21.697V2.303A2.298 2.298 0 0 0 21.697 0zm8.177 3.072c4.098 0 7.028 1.438 7.68 1.764l-1.194 2.55c-2.442-1.057-4.993-1.41-5.672-1.41-1.574 0-2.17.922-2.17 1.763v8.494c0 .869.596 1.791 2.17 1.791.679 0 3.23-.38 5.672-1.41l1.194 2.496c-.435.271-3.637 1.818-7.68 1.818-1.112 0-4.64-.244-4.64-4.64V7.713c0-4.397 3.528-4.64 4.64-4.64z"></path></svg></span><span aria-label="Redis" class="ib" data-n="Redis" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z"></path></svg></span><span aria-label="React" class="ib" data-n="React" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"></path></svg></span><span aria-label="TypeScript" class="ib" data-n="TypeScript" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"></path></svg></span><span class="ib tx">STABLE-BASELINES3</span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><div class="lt">PRIVATE REPO — CODE NOT YET PUBLIC</div></div></div></div>
-</div>
-    </details>
-    <details class="arc" id="analyzer" data-cat="cyber">
-      <summary><span class="ac">P.02</span><span class="at">Cryptographic Protocol Analyzer <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--acc);font-weight:400;white-space:nowrap">★ FEATURED</span></span><span class="ao">Finds insecure protocols and plaintext credentials in packet captures.</span><span class="ak">SECURITY</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">Reads a PCAP/PCAPNG file and checks it against predefined rules — no machine learning. Each finding gets a severity (Critical to Low) and a suggested fix.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ INPUT</span> — .pcap / .pcapng files, parsed with Scapy (IPv4 TCP/UDP)</div><div><span style="color:var(--acc2)">▸ CHECKS</span> — insecure-protocol ports, credential keywords, SSLv3 / TLS 1.0 / 1.1</div><div><span style="color:var(--acc2)">▸ OUTPUT</span> — Streamlit + Plotly dashboard, CLI, CSV export</div><div><span style="color:var(--acc2)">▸ LIMITS</span> — offline and heuristic; no TLS decryption or cipher-suite checks</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">University computer security project</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span class="ib tx">SCAPY</span><span aria-label="Streamlit" class="ib" data-n="Streamlit" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M16.673 11.32l6.862-3.618c.233-.136.554.12.442.387L20.463 17.1zm-8.556-.229l3.473-5.187c.203-.328.578-.316.793-.028l7.886 11.75zm-3.375 7.25c-.28 0-.835-.284-.993-.716l-3.72-9.46c-.118-.331.139-.614.48-.464l19.474 10.306c-.149.147-.453.337-.72.334z"></path></svg></span><span aria-label="Pandas" class="ib" data-n="Pandas" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"></path></svg></span><span aria-label="Plotly" class="ib" data-n="Plotly" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M1.713.002A1.713 1.713 0 0 0 0 1.715a1.713 1.713 0 0 0 1.713 1.713 1.713 1.713 0 0 0 1.714-1.713A1.713 1.713 0 0 0 1.713.002Zm6.861 0a1.713 1.713 0 0 0-1.713 1.713 1.713 1.713 0 0 0 1.713 1.713 1.713 1.713 0 0 0 1.713-1.713A1.713 1.713 0 0 0 8.574.002Zm6.857 0a1.713 1.713 0 0 0-1.714 1.713 1.713 1.713 0 0 0 1.714 1.713 1.713 1.713 0 0 0 1.713-1.713A1.713 1.713 0 0 0 15.431.002zm6.856 0a1.713 1.713 0 0 0-1.713 1.713 1.713 1.713 0 0 0 1.713 1.713A1.713 1.713 0 0 0 24 1.715 1.713 1.713 0 0 0 22.287.002ZM1.713 6.859A1.713 1.713 0 0 0 0 8.572a1.713 1.713 0 0 0 1.713 1.713 1.713 1.713 0 0 0 1.714-1.713A1.713 1.713 0 0 0 1.713 6.86Zm6.861 0c-.948 0-1.713.765-1.713 1.713v13.713c0 .947.765 1.713 1.713 1.713.948 0 1.713-.766 1.713-1.713V8.572c0-.948-.765-1.713-1.713-1.713zm6.857 0a1.713 1.713 0 0 0-1.714 1.713 1.713 1.713 0 0 0 1.714 1.713 1.713 1.713 0 0 0 1.713-1.713 1.713 1.713 0 0 0-1.713-1.713zm6.856 0c-.947 0-1.713.765-1.713 1.713v13.713c0 .947.766 1.713 1.713 1.713.948 0 1.713-.766 1.713-1.713V8.572c0-.948-.765-1.713-1.713-1.713zM1.713 13.715C.766 13.715 0 14.48 0 15.428v6.857c0 .947.766 1.713 1.713 1.713.948 0 1.714-.766 1.714-1.713v-6.857c0-.948-.766-1.713-1.714-1.713zm13.718 0c-.948 0-1.714.765-1.714 1.713v6.857c0 .947.766 1.713 1.714 1.713.947 0 1.713-.766 1.713-1.713v-6.857c0-.948-.766-1.713-1.713-1.713z"></path></svg></span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/crypto-protocol-analyzer" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a></div></div></div>
-<div class="statrow"><div class="stat"><b><span class="cu" data-to="847" data-dec="0" data-suf="">847</span></b><span>PACKETS ANALYZED (SAMPLE)</span></div><div class="stat"><b><span class="cu" data-to="13" data-dec="0" data-suf="">13</span></b><span>FINDINGS (SAMPLE)</span></div></div>
-</div>
-    </details>
-    <details class="arc" id="fingerprint" data-cat="ml">
-      <summary><span class="ac">P.03</span><span class="at">Fingerprint Identification System <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--acc);font-weight:400;white-space:nowrap">★ FEATURED</span></span><span class="ao">Classifies fingerprints as arch, loop or whorl.</span><span class="ak">ML / BIOMETRICS</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<figure class="shot"><img onerror="this.closest('figure').remove()" alt="Screenshot of the live fingerprint analysis app: upload step with progress tracker" height="672" loading="lazy" src="assets/fingerprint-live-app.png" width="1280"/><figcaption>REAL SCREENSHOT — THE LIVE APP, UPLOAD STEP OF THE 5-STEP PIPELINE</figcaption></figure>
-<div class="statrow"><div class="stat"><b><span class="cu" data-to="3" data-dec="0" data-suf="">3</span></b><span>PATTERN CLASSES</span></div></div>
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">Image processing extracts ridge features, then a machine-learning model predicts the pattern type.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ PIPELINE</span> — OpenCV image processing → scikit-learn classifier</div><div><span style="color:var(--acc2)">▸ OUTPUT</span> — arch, loop or whorl</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Built during the MAHE–ISAC internship</p><p style="margin:8px 0 0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Live demo runs on free Streamlit hosting and may need a click to wake up</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span aria-label="OpenCV" class="ib" data-n="OpenCV" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M11.8992.8525C8.735.8525 6.17 3.4175 6.17 6.5817c0 2.102 1.1321 3.9398 2.8198 4.9366l1.6412-2.7849c.0411-.0699.0176-.1593-.0495-.2048-.6233-.4227-1.0328-1.137-1.0328-1.947 0-1.298 1.0524-2.3504 2.3505-2.3504 1.2981 0 2.3505 1.0524 2.3505 2.3505 0 .8098-.4095 1.5242-1.0328 1.947-.0671.0454-.0907.1348-.0495.2047l1.6414 2.785c1.6878-.9969 2.8199-2.8346 2.8199-4.9367 0-3.1642-2.5653-5.7292-5.7295-5.7292zm-6.17 10.8366C2.565 11.6891 0 14.2541 0 17.4183c0 3.1642 2.565 5.7292 5.7292 5.7292 3.1798 0 5.8074-2.6995 5.7275-5.8762H8.2313c-.0847 0-.1513.0717-.1519.1564-.0082 1.266-1.0644 2.3411-2.3502 2.3411-1.2981 0-2.3505-1.0524-2.3505-2.3505 0-1.2982 1.0524-2.3505 2.3505-2.3505.34 0 .663.0724.9547.2022.0713.0318.1566.0077.1962-.0595l1.6464-2.7935c-.8273-.4636-1.7815-.7279-2.7973-.7279zm15.4424.7614l-1.6366 2.7878c-.041.07-.0172.1594.05.2048.624.4217 1.0348 1.1354 1.0363 1.9452.0022 1.298-1.0483 2.352-2.3465 2.3542-1.298.0023-2.3523-1.0482-2.3545-2.3462-.0015-.8098.4068-1.5248 1.0294-1.9486.067-.0457.0905-.1353.0492-.2051l-1.6464-2.7818c-1.6859.9998-2.8146 2.8394-2.811 4.9415.0056 3.1641 2.575 5.7248 5.7393 5.7192 3.1641-.0054 5.7246-2.575 5.7192-5.7392-.0037-2.1022-1.139-3.938-2.8284-4.9318z"></path></svg></span><span aria-label="scikit-learn" class="ib" data-n="scikit-learn" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M15.601 5.53c-1.91.035-3.981.91-5.63 2.56-2.93 2.93-2.083 8.53-1.088 9.525.805.804 6.595 1.843 9.526-1.088a9.74 9.74 0 0 0 .584-.643c.043-.292.205-.66.489-1.106a1.848 1.848 0 0 1-.537.176c-.144.265-.37.55-.676.855-.354.335-.607.554-.76.656a.795.795 0 0 1-.437.152c-.35 0-.514-.308-.494-.924-.22.316-.425.549-.612.7a.914.914 0 0 1-.578.224c-.194 0-.36-.09-.496-.273a1.03 1.03 0 0 1-.193-.507 4.016 4.016 0 0 1-.726.583c-.224.132-.47.197-.74.197-.3 0-.543-.096-.727-.288a.978.978 0 0 1-.257-.524v.004c-.3.276-.564.48-.79.611a1.295 1.295 0 0 1-.649.197.693.693 0 0 1-.571-.275c-.145-.183-.218-.43-.218-.739 0-.464.101-1.02.302-1.67.201-.65.445-1.25.733-1.797l.842-.312a.21.21 0 0 1 .06-.013c.063 0 .116.047.157.14.04.095.061.221.061.38 0 .451-.104.888-.312 1.31-.207.422-.532.873-.974 1.352-.018.23-.027.388-.027.474 0 .193.036.345.106.458.071.113.165.169.282.169a.71.71 0 0 0 .382-.13c.132-.084.333-.26.602-.523.028-.418.187-.798.482-1.142.324-.38.685-.569 1.08-.569.206 0 .37.054.494.16a.524.524 0 0 1 .186.417c0 .458-.486.829-1.459 1.114.088.43.32.646.693.646a.807.807 0 0 0 .417-.117c.129-.076.321-.243.575-.497.032-.252.118-.495.259-.728.182-.3.416-.544.701-.73.285-.185.537-.278.756-.278.276 0 .47.127.58.381l.677-.374h.186l-.292.971c-.15.488-.226.823-.226 1.004 0 .19.067.285.202.285.086 0 .181-.045.285-.137.104-.092.25-.232.437-.42v.001c.143-.155.274-.32.392-.494-.19-.084-.285-.21-.285-.375 0-.17.058-.352.174-.545.116-.194.275-.29.479-.29.172 0 .258.088.258.265 0 .139-.05.338-.149.596.367-.04.687-.32.961-.842l.228-.01c1.059-2.438.828-5.075-.83-6.732-1.019-1.02-2.408-1.5-3.895-1.471zm4.725 8.203a8.938 8.938 0 0 1-1.333 2.151 1.09 1.09 0 0 0-.012.147c0 .168.047.309.14.423.092.113.206.17.34.17.296 0 .714-.264 1.254-.787-.001.04-.003.08-.003.121 0 .146.012.368.036.666l.733-.172c0-.2.003-.357.01-.474.01-.157.033-.33.066-.517.02-.11.07-.216.152-.315l.186-.216a5.276 5.276 0 0 1 .378-.397c.062-.055.116-.099.162-.13a.26.26 0 0 1 .123-.046c.055 0 .083.035.083.106 0 .07-.052.236-.156.497-.194.486-.292.848-.292 1.084 0 .175.046.314.136.418a.45.45 0 0 0 .358.155c.365 0 .803-.269 1.313-.808v-.381c-.361.426-.623.64-.784.64-.109 0-.163-.067-.163-.2 0-.1.065-.316.195-.65.19-.486.285-.836.285-1.048a.464.464 0 0 0-.112-.319.36.36 0 0 0-.282-.127c-.165 0-.354.077-.567.233-.213.156-.5.436-.863.84.053-.262.165-.622.335-1.08l-.809.156a6.54 6.54 0 0 0-.399 1.074c-.04.156-.07.316-.092.48a7.447 7.447 0 0 1-.49.45.38.38 0 0 1-.229.08.208.208 0 0 1-.174-.082.352.352 0 0 1-.064-.222c0-.1.019-.214.056-.343.038-.13.12-.373.249-.731l.308-.849zm-17.21-2.927c-.863-.016-1.67.263-2.261.854-1.352 1.352-1.07 3.827.631 5.527 1.7 1.701 4.95 1.21 5.527.632.467-.466 1.07-3.827-.631-5.527-.957-.957-2.158-1.465-3.267-1.486zm12.285.358h.166v.21H15.4zm.427 0h.166v.865l.46-.455h.195l-.364.362.428.684h-.198l-.357-.575-.164.166v.41h-.166zm1.016 0h.166v.21h-.166zm.481.122h.166v.288h.172v.135h-.172v.717c0 .037.006.062.02.075.012.013.037.02.074.02a.23.23 0 0 0 .078-.01v.141a.802.802 0 0 1-.136.014.23.23 0 0 1-.15-.043.15.15 0 0 1-.052-.123v-.79h-.141v-.136h.141zm-3.562.258c.081 0 .15.012.207.038.057.024.1.061.13.11s.045.106.045.173h-.176c-.006-.111-.075-.167-.208-.167a.285.285 0 0 0-.164.041.134.134 0 0 0-.06.117c0 .035.015.065.045.088.03.024.08.044.15.06l.16.039a.47.47 0 0 1 .224.105c.047.046.07.108.07.186a.3.3 0 0 1-.052.175.327.327 0 0 1-.152.116.585.585 0 0 1-.226.041c-.136 0-.24-.03-.309-.088-.069-.059-.105-.149-.109-.269h.176c.004.037.01.065.017.084a.166.166 0 0 0 .034.054c.044.043.112.065.204.065a.31.31 0 0 0 .177-.045.139.139 0 0 0 .067-.119.116.116 0 0 0-.038-.09.287.287 0 0 0-.124-.055l-.156-.038a1.248 1.248 0 0 1-.159-.05.359.359 0 0 1-.098-.061.22.22 0 0 1-.058-.083.32.32 0 0 1-.016-.108c0-.096.036-.174.109-.232a.45.45 0 0 1 .29-.087zm1.035 0a.46.46 0 0 1 .202.043.351.351 0 0 1 .187.212.577.577 0 0 1 .023.126h-.168a.256.256 0 0 0-.078-.168.242.242 0 0 0-.17-.06.248.248 0 0 0-.155.05.306.306 0 0 0-.1.144.662.662 0 0 0-.034.224.58.58 0 0 0 .035.214.299.299 0 0 0 .101.135.261.261 0 0 0 .157.048c.142 0 .227-.084.256-.252h.167a.519.519 0 0 1-.065.22.35.35 0 0 1-.146.138.464.464 0 0 1-.216.048.448.448 0 0 1-.246-.066.441.441 0 0 1-.161-.192.703.703 0 0 1-.057-.293c0-.085.01-.163.032-.233a.522.522 0 0 1 .095-.182.403.403 0 0 1 .15-.117.453.453 0 0 1 .191-.04zm.603.03h.166v1.046H15.4zm1.443 0h.166v1.046h-.166zm-5.05.618c-.08 0-.2.204-.356.611-.155.407-.308.977-.459 1.71.281-.312.509-.662.683-1.05.175-.387.262-.72.262-.999a.455.455 0 0 0-.036-.197c-.025-.05-.056-.075-.093-.075zm4.662 1.797c-.221 0-.431.188-.629.563-.197.376-.296.722-.296 1.038 0 .12.029.216.088.29a.273.273 0 0 0 .223.111c.221 0 .43-.188.625-.565.196-.377.294-.725.294-1.043a.457.457 0 0 0-.083-.29.269.269 0 0 0-.222-.104zm-2.848.007c-.146 0-.285.11-.417.333-.133.222-.2.51-.2.866.566-.159.849-.452.849-.881 0-.212-.077-.318-.232-.318Z"></path></svg></span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/fingerprint-identification" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a> <a class="lk" href="https://fingerprint-identification.streamlit.app/" rel="noopener" target="_blank" style="margin-right:20px">LIVE DEMO ↗</a></div></div></div>
-</div>
-    </details>
-    <details class="arc" id="upload" data-cat="cyber">
-      <summary><span class="ac">P.04</span><span class="at">Secure File Upload Service</span><span class="ao">A vulnerable and a hardened upload service, side by side.</span><span class="ak">SECURITY</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<figure class="shot"><img onerror="this.closest('figure').remove()" alt="Screenshot of the live hardened upload service" height="672" loading="lazy" src="assets/upload-live-hardened.png" width="1280"/><figcaption>REAL SCREENSHOT — THE LIVE HARDENED SERVICE (THE VULNERABLE VERSION IS NOT HOSTED)</figcaption></figure>
-<figure class="shot"><img onerror="this.closest('figure').remove()" alt="Screenshot of the demo UI: the vulnerable service accepts a PHP shell disguised as a JPEG (php_shell_disguised.jpg) and returns a direct download link" height="2100" loading="lazy" src="assets/upload-vuln-accept.png" width="1920"/><figcaption>REAL SCREENSHOT — THE VULNERABLE SERVICE ACCEPTS A PHP SHELL DISGUISED AS A JPEG AND SERVES IT STRAIGHT BACK</figcaption></figure>
-<figure class="shot"><img onerror="this.closest('figure').remove()" alt="Screenshot of the demo UI: the hardened service rejects the same disguised PHP shell with the error 'unsupported media type'" height="2100" loading="lazy" src="assets/upload-hardened-reject.png" width="1920"/><figcaption>REAL SCREENSHOT — THE HARDENED SERVICE REJECTS THE SAME FILE: UNSUPPORTED MEDIA TYPE</figcaption></figure>
-<figure class="shot"><img onerror="this.closest('figure').remove()" alt="Screenshot of the demo UI: the hardened service accepts a clean JPEG and generates a time-limited signed download URL" height="2100" loading="lazy" src="assets/upload-hardened-success.png" width="1920"/><figcaption>REAL SCREENSHOT — THE HARDENED SERVICE ACCEPTS A CLEAN IMAGE AND ISSUES A SIGNED, EXPIRING DOWNLOAD URL</figcaption></figure>
-<div class="statrow"><div class="stat"><b><span class="cu" data-to="5" data-dec="0" data-suf="">5</span></b><span>HARDENING CONTROLS</span></div><div class="stat"><b><span class="cu" data-to="1" data-dec="0" data-suf="">1</span></b><span>DISGUISED SHELL REJECTED</span></div></div>
 
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">An educational demo of how a file-upload endpoint gets exploited and how each hole is closed.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ VULNERABLE</span> — trusts whatever it receives</div><div><span style="color:var(--acc2)">▸ HARDENED</span> — MIME validation, ClamAV scan, HMAC-signed downloads, per-IP rate limiting, randomised storage</div><div><span style="color:var(--acc2)">▸ DELIVERY</span> — FastAPI service in Docker</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Built during the MAHE–ISAC internship</p><p style="margin:8px 0 0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Live demo runs on free Streamlit hosting and may need a click to wake up</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span aria-label="FastAPI" class="ib" data-n="FastAPI" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"></path></svg></span><span aria-label="Docker" class="ib" data-n="Docker" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"></path></svg></span><span class="ib tx">CLAMAV</span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/Secure-File-upload-service" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a> <a class="lk" href="https://secure-file-upload.streamlit.app/" rel="noopener" target="_blank" style="margin-right:20px">LIVE DEMO ↗</a></div></div></div>
-</div>
+<main id="main" style="padding:14vh var(--gx) 8vh;box-sizing:border-box">
+  <a class="lk" href="index.html#projects" style="margin-bottom:2.5vh">← BACK TO FEATURED SECURITY BUILDS</a>
+  <div style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--acc2);margin-bottom:2.5vh"><span style="border:1.5px solid var(--acc2);padding:4px 10px">FIG. P</span><span>PROJECT ARCHIVE</span></div>
+  <h1 style="margin:0 0 2.5vh;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.4rem,7vw,4.8rem);line-height:1;letter-spacing:-.03em">All <span style="color:var(--acc)">projects</span></h1>
+  <p style="max-width:600px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.76);margin:0 0 3.5vh">Ten builds across application security, network analysis, applied cryptography, machine learning, HPC, and systems engineering. Open any row for architecture notes, screenshots, and live links.</p>
+
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:3vh">
+    <div role="group" aria-label="Filter projects by domain" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">ALL <span>10</span></button>
+      <button type="button" class="chip" data-filter="cyber" aria-pressed="false">SECURITY <span>3</span></button>
+      <button type="button" class="chip" data-filter="ml" aria-pressed="false">AI / ML <span>5</span></button>
+      <button type="button" class="chip" data-filter="systems" aria-pressed="false">SYSTEMS &amp; EMBEDDED <span>2</span></button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="xbtn" id="expand" aria-expanded="false">EXPAND ALL</button>
+      <button type="button" class="xbtn" id="collapse">COLLAPSE ALL</button>
+    </div>
+  </div>
+
+  <div id="arclist" style="border-top:1.5px solid var(--ink)">
+
+    <!-- P.01 Secure File Upload Service -->
+    <details class="arc" id="upload" data-cat="cyber">
+      <summary aria-expanded="false"><span class="ac">P.01</span><span class="at">Secure File Upload Service<br><span class="fbadge">★ FEATURED</span></span><span class="ao">Vulnerable vs. hardened FastAPI upload service blocking disguised PHP shells across 5 defense layers.</span><span class="ak">SECURITY</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div class="statrow">
+          <div class="stat"><b><span class="cu" data-to="5" data-dec="0" data-suf="">5</span></b><span>DEFENSE-IN-DEPTH CONTROLS</span></div>
+          <div class="stat"><b><span class="cu" data-to="1" data-dec="0" data-suf="">1</span></b><span>DISGUISED PHP SHELL BLOCKED</span></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">An application-security workbench comparing an unvalidated upload endpoint against a hardened FastAPI service — demonstrating how disguised polyglot/PHP uploads are exploited and systematically mitigated.</p></div></div>
+          <div class="kv"><div class="kl">ARCHITECTURE</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ VULNERABLE</span> — Trusts client-supplied extensions/headers and serves uploaded files directly</div>
+            <div><span style="color:var(--acc2)">▸ HARDENED</span> — Magic-byte MIME verification, ClamAV antivirus scan, HMAC-signed expiring download URLs, per-IP rate limiting, randomized storage filenames</div>
+            <div><span style="color:var(--acc2)">▸ DEBUGGING</span> — Diagnosed and fixed an HMAC signing bug that caused roughly 1 in 7 download links to fail verification, then kept the test suite green</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Engineered during the MAHE–ISAC Cybersecurity &amp; AI internship (India, 2025). Live demo runs on Streamlit Community Cloud (~20s wake-up when idle).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">FastAPI</span><span class="ib tx">Docker</span><span class="ib tx">ClamAV</span><span class="ib tx">HMAC</span><span class="ib tx">Streamlit</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/Secure-File-upload-service" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a><a class="lk" href="https://secure-file-upload.streamlit.app/" rel="noopener" target="_blank">LIVE DEMO ↗</a></div></div>
+        </div>
+        <figure class="shot"><img src="assets/upload-live-hardened.png" alt="Screenshot of the live hardened file upload service" width="1280" height="672" loading="lazy"><figcaption>LIVE HARDENED SERVICE — STREAMLIT INTERFACE (CLICK ANY SCREENSHOT TO ZOOM)</figcaption></figure>
+        <div class="shotgrid">
+          <figure class="shot"><img src="assets/upload-vuln-accept.png" alt="Demo UI showing the vulnerable upload service accepting php_shell_disguised.jpg and returning a direct download link" width="1920" height="2100" loading="lazy"><figcaption>1. VULNERABLE — ACCEPTS DISGUISED PHP SHELL</figcaption></figure>
+          <figure class="shot"><img src="assets/upload-hardened-reject.png" alt="Demo UI showing the hardened service rejecting php_shell_disguised.jpg with unsupported media type" width="1920" height="2100" loading="lazy"><figcaption>2. HARDENED — REJECTS PAYLOAD (415)</figcaption></figure>
+          <figure class="shot"><img src="assets/upload-hardened-success.png" alt="Demo UI showing the hardened service accepting a clean JPEG and issuing a time-limited HMAC signed download URL" width="1920" height="2100" loading="lazy"><figcaption>3. CLEAN FILE — EXPIRING HMAC URL ISSUED</figcaption></figure>
+        </div>
+      </div>
     </details>
-    <details class="arc" id="deepx" data-cat="ml">
-      <summary><span class="ac">P.05</span><span class="at">Multi-Aspect Sentiment Agent</span><span class="ao">Sentiment scored per aspect, not per sentence.</span><span class="ak">ML / NLP</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">An Arabic NLP model that finds the aspects mentioned in a review and scores each one — for example positive on battery, negative on screen.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ TASK</span> — Arabic aspect-based sentiment analysis, MARBERTv2 fine-tuned</div><div><span style="color:var(--acc2)">▸ RESULT</span> — 30th of 150 teams at the DeepX AI Competition</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">DeepX AI Competition, Nile University (2025)</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span class="ib tx">NLP</span><span class="ib tx">MARBERTV2</span><span aria-label="scikit-learn" class="ib" data-n="scikit-learn" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M15.601 5.53c-1.91.035-3.981.91-5.63 2.56-2.93 2.93-2.083 8.53-1.088 9.525.805.804 6.595 1.843 9.526-1.088a9.74 9.74 0 0 0 .584-.643c.043-.292.205-.66.489-1.106a1.848 1.848 0 0 1-.537.176c-.144.265-.37.55-.676.855-.354.335-.607.554-.76.656a.795.795 0 0 1-.437.152c-.35 0-.514-.308-.494-.924-.22.316-.425.549-.612.7a.914.914 0 0 1-.578.224c-.194 0-.36-.09-.496-.273a1.03 1.03 0 0 1-.193-.507 4.016 4.016 0 0 1-.726.583c-.224.132-.47.197-.74.197-.3 0-.543-.096-.727-.288a.978.978 0 0 1-.257-.524v.004c-.3.276-.564.48-.79.611a1.295 1.295 0 0 1-.649.197.693.693 0 0 1-.571-.275c-.145-.183-.218-.43-.218-.739 0-.464.101-1.02.302-1.67.201-.65.445-1.25.733-1.797l.842-.312a.21.21 0 0 1 .06-.013c.063 0 .116.047.157.14.04.095.061.221.061.38 0 .451-.104.888-.312 1.31-.207.422-.532.873-.974 1.352-.018.23-.027.388-.027.474 0 .193.036.345.106.458.071.113.165.169.282.169a.71.71 0 0 0 .382-.13c.132-.084.333-.26.602-.523.028-.418.187-.798.482-1.142.324-.38.685-.569 1.08-.569.206 0 .37.054.494.16a.524.524 0 0 1 .186.417c0 .458-.486.829-1.459 1.114.088.43.32.646.693.646a.807.807 0 0 0 .417-.117c.129-.076.321-.243.575-.497.032-.252.118-.495.259-.728.182-.3.416-.544.701-.73.285-.185.537-.278.756-.278.276 0 .47.127.58.381l.677-.374h.186l-.292.971c-.15.488-.226.823-.226 1.004 0 .19.067.285.202.285.086 0 .181-.045.285-.137.104-.092.25-.232.437-.42v.001c.143-.155.274-.32.392-.494-.19-.084-.285-.21-.285-.375 0-.17.058-.352.174-.545.116-.194.275-.29.479-.29.172 0 .258.088.258.265 0 .139-.05.338-.149.596.367-.04.687-.32.961-.842l.228-.01c1.059-2.438.828-5.075-.83-6.732-1.019-1.02-2.408-1.5-3.895-1.471zm4.725 8.203a8.938 8.938 0 0 1-1.333 2.151 1.09 1.09 0 0 0-.012.147c0 .168.047.309.14.423.092.113.206.17.34.17.296 0 .714-.264 1.254-.787-.001.04-.003.08-.003.121 0 .146.012.368.036.666l.733-.172c0-.2.003-.357.01-.474.01-.157.033-.33.066-.517.02-.11.07-.216.152-.315l.186-.216a5.276 5.276 0 0 1 .378-.397c.062-.055.116-.099.162-.13a.26.26 0 0 1 .123-.046c.055 0 .083.035.083.106 0 .07-.052.236-.156.497-.194.486-.292.848-.292 1.084 0 .175.046.314.136.418a.45.45 0 0 0 .358.155c.365 0 .803-.269 1.313-.808v-.381c-.361.426-.623.64-.784.64-.109 0-.163-.067-.163-.2 0-.1.065-.316.195-.65.19-.486.285-.836.285-1.048a.464.464 0 0 0-.112-.319.36.36 0 0 0-.282-.127c-.165 0-.354.077-.567.233-.213.156-.5.436-.863.84.053-.262.165-.622.335-1.08l-.809.156a6.54 6.54 0 0 0-.399 1.074c-.04.156-.07.316-.092.48a7.447 7.447 0 0 1-.49.45.38.38 0 0 1-.229.08.208.208 0 0 1-.174-.082.352.352 0 0 1-.064-.222c0-.1.019-.214.056-.343.038-.13.12-.373.249-.731l.308-.849zm-17.21-2.927c-.863-.016-1.67.263-2.261.854-1.352 1.352-1.07 3.827.631 5.527 1.7 1.701 4.95 1.21 5.527.632.467-.466 1.07-3.827-.631-5.527-.957-.957-2.158-1.465-3.267-1.486zm12.285.358h.166v.21H15.4zm.427 0h.166v.865l.46-.455h.195l-.364.362.428.684h-.198l-.357-.575-.164.166v.41h-.166zm1.016 0h.166v.21h-.166zm.481.122h.166v.288h.172v.135h-.172v.717c0 .037.006.062.02.075.012.013.037.02.074.02a.23.23 0 0 0 .078-.01v.141a.802.802 0 0 1-.136.014.23.23 0 0 1-.15-.043.15.15 0 0 1-.052-.123v-.79h-.141v-.136h.141zm-3.562.258c.081 0 .15.012.207.038.057.024.1.061.13.11s.045.106.045.173h-.176c-.006-.111-.075-.167-.208-.167a.285.285 0 0 0-.164.041.134.134 0 0 0-.06.117c0 .035.015.065.045.088.03.024.08.044.15.06l.16.039a.47.47 0 0 1 .224.105c.047.046.07.108.07.186a.3.3 0 0 1-.052.175.327.327 0 0 1-.152.116.585.585 0 0 1-.226.041c-.136 0-.24-.03-.309-.088-.069-.059-.105-.149-.109-.269h.176c.004.037.01.065.017.084a.166.166 0 0 0 .034.054c.044.043.112.065.204.065a.31.31 0 0 0 .177-.045.139.139 0 0 0 .067-.119.116.116 0 0 0-.038-.09.287.287 0 0 0-.124-.055l-.156-.038a1.248 1.248 0 0 1-.159-.05.359.359 0 0 1-.098-.061.22.22 0 0 1-.058-.083.32.32 0 0 1-.016-.108c0-.096.036-.174.109-.232a.45.45 0 0 1 .29-.087zm1.035 0a.46.46 0 0 1 .202.043.351.351 0 0 1 .187.212.577.577 0 0 1 .023.126h-.168a.256.256 0 0 0-.078-.168.242.242 0 0 0-.17-.06.248.248 0 0 0-.155.05.306.306 0 0 0-.1.144.662.662 0 0 0-.034.224.58.58 0 0 0 .035.214.299.299 0 0 0 .101.135.261.261 0 0 0 .157.048c.142 0 .227-.084.256-.252h.167a.519.519 0 0 1-.065.22.35.35 0 0 1-.146.138.464.464 0 0 1-.216.048.448.448 0 0 1-.246-.066.441.441 0 0 1-.161-.192.703.703 0 0 1-.057-.293c0-.085.01-.163.032-.233a.522.522 0 0 1 .095-.182.403.403 0 0 1 .15-.117.453.453 0 0 1 .191-.04zm.603.03h.166v1.046H15.4zm1.443 0h.166v1.046h-.166zm-5.05.618c-.08 0-.2.204-.356.611-.155.407-.308.977-.459 1.71.281-.312.509-.662.683-1.05.175-.387.262-.72.262-.999a.455.455 0 0 0-.036-.197c-.025-.05-.056-.075-.093-.075zm4.662 1.797c-.221 0-.431.188-.629.563-.197.376-.296.722-.296 1.038 0 .12.029.216.088.29a.273.273 0 0 0 .223.111c.221 0 .43-.188.625-.565.196-.377.294-.725.294-1.043a.457.457 0 0 0-.083-.29.269.269 0 0 0-.222-.104zm-2.848.007c-.146 0-.285.11-.417.333-.133.222-.2.51-.2.866.566-.159.849-.452.849-.881 0-.212-.077-.318-.232-.318Z"></path></svg></span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/deepx-arabic-absa" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a></div></div></div>
-</div>
+
+    <!-- P.02 Cryptographic Protocol Analyzer -->
+    <details class="arc" id="analyzer" data-cat="cyber">
+      <summary aria-expanded="false"><span class="ac">P.02</span><span class="at">Cryptographic Protocol Analyzer<br><span class="fbadge">★ FEATURED</span></span><span class="ao">Deterministic Scapy PCAP analyzer with 19 CI tests flagging cleartext protocols, legacy TLS, and credential leaks.</span><span class="ak">SECURITY</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div class="statrow">
+          <div class="stat"><b><span class="cu" data-to="19" data-dec="0" data-suf="">19</span></b><span>AUTOMATED CI TESTS</span></div>
+          <div class="stat"><b><span class="cu" data-to="847" data-dec="0" data-suf="">847</span></b><span>PACKETS ANALYZED (BENCHMARK)</span></div>
+          <div class="stat"><b><span class="cu" data-to="13" data-dec="0" data-suf="">13</span></b><span>FINDINGS FLAGGED (BENCHMARK)</span></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">Ingests <code class="icod">.pcap</code> / <code class="icod">.pcapng</code> captures and audits them against deterministic network-security rules, assigning every finding a Critical–Low severity rating and remediation guidance.</p></div></div>
+          <div class="kv"><div class="kl">ARCHITECTURE</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ PARSER</span> — Scapy IPv4 TCP/UDP inspection of <code class="icod">.pcap</code> / <code class="icod">.pcapng</code> files</div>
+            <div><span style="color:var(--acc2)">▸ RULES</span> — Cleartext protocols (Telnet, FTP, HTTP, POP3, IMAP, SNMP), deprecated SSLv3 / TLS 1.0 / 1.1 handshakes, plaintext credential patterns</div>
+            <div><span style="color:var(--acc2)">▸ TESTING &amp; CI</span> — 19 automated tests running on every push via GitHub Actions CI, plus Streamlit + Plotly dashboard, CLI runner, and CSV export</div>
+            <div><span style="color:var(--acc2)">▸ SCOPE &amp; NEXT</span> — Offline heuristic triage without TLS decryption; roadmap includes cipher-suite enumeration and IPv6 support</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Individual university computer security project.</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">Scapy</span><span class="ib tx">GitHub Actions</span><span class="ib tx">Streamlit</span><span class="ib tx">Pandas</span><span class="ib tx">Plotly</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/crypto-protocol-analyzer" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a></div></div>
+        </div>
+        <figure class="shot"><img src="assets/analyzer-running.png" alt="Screenshot of the Cryptographic Protocol Analyzer Streamlit dashboard displaying flagged network findings and severity breakdown" width="1060" height="1330" loading="lazy"><figcaption>DASHBOARD PREVIEW — SAMPLE CAPTURE SESSION (CLI BENCHMARK: 847 PACKETS / 13 FINDINGS · CLICK TO ZOOM)</figcaption></figure>
+      </div>
     </details>
-    <details class="arc" id="vfs" data-cat="systems">
-      <summary><span class="ac">P.06</span><span class="at">Virtual File System</span><span class="ao">A file system with a CLI shell, a GUI and SSH access.</span><span class="ak">SYSTEMS</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">A file system written in Python with full file and directory operations.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ INTERFACES</span> — CLI shell and GUI</div><div><span style="color:var(--acc2)">▸ REMOTE</span> — SSH access</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Team project (2024) — code in HamedElgizery's repository</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span class="ib tx">SSH</span><span class="ib tx">CLI / GUI</span></div></div></div></div>
-</div>
-    </details>
-    <details class="arc" id="sysmonitor" data-cat="systems">
-      <summary><span class="ac">P.07</span><span class="at">SysMonitor</span><span class="ao">Live CPU, GPU and temperature monitor with a web dashboard.</span><span class="ak">SYSTEMS</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">Monitors CPU, GPU and temperature in real time and writes Markdown reports.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ INTERFACES</span> — GUI and a live Chart.js web dashboard</div><div><span style="color:var(--acc2)">▸ DELIVERY</span> — containerised with Docker</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Teammate's repository (2024) — not my own code</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span aria-label="Bash" class="ib" data-n="Bash" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"></path></svg></span><span aria-label="Docker" class="ib" data-n="Docker" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"></path></svg></span><span aria-label="Chart.js" class="ib" data-n="Chart.js" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M12 0L1.605 6v12L12 24l10.395-6V6zm0 1.41l9.172 5.295v10.59L12 22.59l-9.172-5.295V6.705zM5.902 8.334c-1.306 0-1.983.956-2.574 2.41v6.262L12 22.014l8.672-5.008v-5.971c-.447-.264-.894-.412-1.336-.412-4.275 0-3.97 4.885-6.717 5.8-2.748.917-3.511-8.089-6.717-8.089zm12.364.457c-2.9 0-2.137 4.732-5.342 4.732-1.63 0-2.52-1.317-3.477-1.981.148.326.3.655.442.98.467 1.068.922 2.09 1.379 2.734.228.322.455.541.644.644a.595.595 0 0 0 .549.05c.558-.187.968-.571 1.36-1.112.39-.541.74-1.228 1.154-1.916.413-.688.894-1.385 1.59-1.918.695-.534 1.607-.881 2.77-.881.465 0 .908.136 1.337.352v-.121c-.633-.849-1.348-1.563-2.406-1.563zm-6.68.152c-.868 0-1.491.82-2.076 2.06.094.055.192.106.277.167 1.06.761 1.798 1.853 3.137 1.853.678 0 1.067-.218 1.418-.585-.722-1.546-1.432-3.492-2.756-3.495Z"></path></svg></span></div></div></div></div>
-</div>
-    </details>
-    <details class="arc" id="dungeons" data-cat="games">
-      <summary><span class="ac">P.08</span><span class="at">Evil Dungeons</span><span class="ao">A dungeon-crawler with custom GLSL shaders.</span><span class="ak">GAMES</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">Low-level graphics programming in C++, built with CMake.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ GRAPHICS</span> — custom GLSL shaders</div><div><span style="color:var(--acc2)">▸ BUILD</span> — C++ with CMake</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Team project (2025) — code in waryoyo's repository</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="C++" class="ib" data-n="C++" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"></path></svg></span><span class="ib tx">GLSL</span><span aria-label="CMake" class="ib" data-n="CMake" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M11.769.066L.067 23.206l12.76-10.843zM23.207 23.934L7.471 17.587 0 23.934zM24 23.736L12.298.463l1.719 19.24zM12.893 12.959l-5.025 4.298 5.62 2.248z"></path></svg></span></div></div></div></div>
-</div>
-    </details>
-    <details class="arc" id="hunting" data-cat="games">
-      <summary><span class="ac">P.09</span><span class="at">Hunting Game</span><span class="ao">A Python hunting game with sound effects.</span><span class="ak">GAMES</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">A game structured with object-oriented design.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ DESIGN</span> — object-oriented</div><div><span style="color:var(--acc2)">▸ POLISH</span> — sound effects</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Team project (2024) — code in waryoyo's repository</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-label="Python" class="ib" data-n="Python" role="img" tabindex="0"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"></path></svg></span><span class="ib tx">OOP</span><span class="ib tx">AUDIO</span></div></div></div></div>
-</div>
-    </details>
+
+    <!-- P.03 Biometric Key Generation -->
     <details class="arc" id="biometric" data-cat="cyber">
-      <summary><span class="ac">P.10</span><span class="at">Biometric Key Generation</span><span class="ao">A face recreates a cryptographic key. No key is stored.</span><span class="ak">SECURITY</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<figure class="shot"><img onerror="this.closest('figure').remove()" alt="Screenshot of the live biometric key demo: self test recovered the key for 10 of 10 new photos and 0 of 20 other people got a key" height="720" loading="lazy" src="assets/biometric-live-selftest.png" width="1280"/><figcaption>REAL SCREENSHOT — THE LIVE SELF TEST: 10 OF 10 NEW PHOTOS RECOVERED THE KEY, 0 OF 20 OTHER PEOPLE DID</figcaption></figure>
-<div class="statrow"><div class="stat"><b><span class="cu" data-to="96.7" data-dec="1" data-suf="%">96.7%</span></b><span>GENUINE SUCCESS</span></div><div class="stat"><b><span class="cu" data-to="0" data-dec="0" data-suf="">0</span></b><span>FALSE ACCEPTS</span></div><div class="stat"><b><span class="cu" data-to="64" data-dec="0" data-suf="-bit">64-bit</span></b><span>KEY (NOT REAL SECURITY)</span></div></div>
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">A fuzzy-commitment scheme: a random key is bound to a face with public helper data, then recreated from a new photo of the same person. A pretrained ResNet-50 face embedding feeds a BCH error-correcting code with soft decoding.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ RESULT</span> — 96.7% genuine success, 0 false accepts, 64-bit key, 21 held-out LFW people</div><div><span style="color:var(--acc2)">▸ CAVEAT</span> — a 64-bit key is not real security, LFW is an easy dataset and 21 people is a small test</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Research prototype, evaluated with separate enrollment and test photos</p><p style="margin:8px 0 0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Live demo runs on free Streamlit hosting and may need a click to wake up</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">BCH</span><span class="ib tx">ONNX</span><span class="ib tx">STREAMLIT</span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/Biometric-ecryption" rel="noopener" target="_blank" style="margin-right:20px">VIEW ON GITHUB ↗</a><a class="lk" href="https://wifakey-biometric-key.streamlit.app/" rel="noopener" target="_blank">LIVE DEMO ↗</a></div></div></div>
-</div>
+      <summary aria-expanded="false"><span class="ac">P.03</span><span class="at">Biometric Key Generation<br><span class="fbadge">★ FEATURED</span></span><span class="ao">Template-free InsightFace + BCH fuzzy commitment with ONNX inference that regenerates keys from a face.</span><span class="ak">SECURITY</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div class="statrow">
+          <div class="stat"><b><span class="cu" data-to="96.7" data-dec="1" data-suf="%">96.7%</span></b><span>GENUINE KEY RECOVERY</span></div>
+          <div class="stat"><b><span class="cu" data-to="0" data-dec="0" data-suf="">0</span></b><span>FALSE ACCEPTS</span></div>
+          <div class="stat"><b><span class="cu" data-to="64" data-dec="0" data-suf="-bit">64-bit</span></b><span>POC CODEWORD KEY</span></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">Implements a fuzzy-commitment scheme that binds a random cryptographic key to InsightFace facial embeddings (PyTorch + ONNX inference path) using public helper data and BCH soft decoding — recovering the exact key on new genuine photos without ever storing the key or raw biometric template.</p></div></div>
+          <div class="kv"><div class="kl">EVALUATION &amp; SCOPE</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ BENCHMARK</span> — 96.7% genuine recovery and 0 false accepts across 21 held-out LFW subjects (10/10 self-test genuine recovery, 0/20 impostor accepts)</div>
+            <div><span style="color:var(--acc2)">▸ SCOPE &amp; NEXT</span> — Research PoC using a 64-bit BCH code on an LFW subset; production deployment would expand key entropy to 128-bit ECC and benchmark across larger multi-pose cohorts</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Applied cryptography research prototype evaluated with strict enrollment/test splits. Live demo runs on Streamlit Community Cloud (~20s wake-up when idle).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">PyTorch</span><span class="ib tx">InsightFace</span><span class="ib tx">BCH Codes</span><span class="ib tx">ONNX</span><span class="ib tx">Streamlit</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/Biometric-ecryption" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a><a class="lk" href="https://wifakey-biometric-key.streamlit.app/" rel="noopener" target="_blank">LIVE DEMO ↗</a></div></div>
+        </div>
+        <figure class="shot"><img src="assets/biometric-live-selftest.png" alt="Screenshot of the live biometric key generation self-test recovering the key for 10 of 10 new genuine photos and 0 of 20 impostors" width="1280" height="720" loading="lazy"><figcaption>LIVE SELF-TEST — 10/10 NEW GENUINE PHOTOS RECOVERED THE KEY · 0/20 IMPOSTORS ACCEPTED (CLICK TO ZOOM)</figcaption></figure>
+      </div>
     </details>
+
+    <!-- P.04 Fingerprint Identification System -->
+    <details class="arc" id="fingerprint" data-cat="ml">
+      <summary aria-expanded="false"><span class="ac">P.04</span><span class="at">Fingerprint Identification System</span><span class="ao">OpenCV ridge-feature pipeline and scikit-learn classifier sorting fingerprints into arch, loop, or whorl.</span><span class="ak">ML / BIOMETRICS</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div class="statrow">
+          <div class="stat"><b><span class="cu" data-to="3" data-dec="0" data-suf="">3</span></b><span>PATTERN CLASSES</span></div>
+          <div class="stat"><b><span class="cu" data-to="5" data-dec="0" data-suf="">5</span></b><span>PIPELINE STAGES</span></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">Extracts ridge orientation and texture features from fingerprint scans with OpenCV, then classifies patterns into arch, loop, or whorl inside an interactive 5-stage Streamlit workflow.</p></div></div>
+          <div class="kv"><div class="kl">ARCHITECTURE</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ PIPELINE</span> — Preprocessing &amp; ridge enhancement (OpenCV) → feature extraction → scikit-learn classifier</div>
+            <div><span style="color:var(--acc2)">▸ OUTPUT</span> — Predicted pattern class (arch, loop, whorl) with prediction confidence and error handling</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Built during the MAHE–ISAC Cybersecurity &amp; AI internship (2025). Live demo runs on Streamlit Community Cloud (~20s wake-up).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">OpenCV</span><span class="ib tx">scikit-learn</span><span class="ib tx">Streamlit</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/fingerprint-identification" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a><a class="lk" href="https://fingerprint-identification.streamlit.app/" rel="noopener" target="_blank">LIVE DEMO ↗</a></div></div>
+        </div>
+        <figure class="shot"><img src="assets/fingerprint-live-app.png" alt="Screenshot of the live fingerprint analysis app showing upload stage and 5-step progress tracker" width="1280" height="672" loading="lazy"><figcaption>LIVE APP SCREENSHOT — UPLOAD STAGE OF THE 5-STEP RIDGE CLASSIFICATION PIPELINE (CLICK TO ZOOM)</figcaption></figure>
+      </div>
+    </details>
+
+    <!-- P.05 Signature Forgery Detection -->
     <details class="arc" id="signature" data-cat="ml">
-      <summary><span class="ac">P.11</span><span class="at">Signature Forgery Detection</span><span class="ao">A Siamese CNN that compares two signatures and scores their similarity.</span><span class="ak">ML</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<figure class="shot"><img onerror="this.closest('figure').remove()" alt="Screenshot of the live signature verification app: model loaded, reference and test signature panels, similarity threshold 0.30" height="672" loading="lazy" src="assets/signature-live-app.png" width="1280"/><figcaption>REAL SCREENSHOT — THE LIVE APP (FREE STREAMLIT HOSTING, SMALL fast_cnn CHECKPOINT)</figcaption></figure>
-<div class="statrow"><div class="stat"><b><span class="cu" data-to="0.3" data-dec="2" data-suf="">0.30</span></b><span>DEFAULT THRESHOLD</span></div><div class="stat"><b><span class="cu" data-to="1" data-dec="0" data-suf="">1</span></b><span>CALIBRATION PAIR</span></div></div>
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">Draw or upload a reference and a test signature. A Siamese CNN embeds both and the app reports whether they match, using a similarity threshold you can change.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ STATUS</span> — demo with a small trained checkpoint, not a full evaluation</div><div><span style="color:var(--acc2)">▸ THRESHOLD</span> — default 0.30, calibrated on one genuine/forgery pair from one writer, so treat it as a rough setting</div><div><span style="color:var(--acc2)">▸ ALSO</span> — FastAPI backend, template encryption, Docker files</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Live demo runs on free Streamlit hosting and may need a click to wake up</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">PYTORCH</span><span class="ib tx">STREAMLIT</span><span class="ib tx">SIAMESE CNN</span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/signature-forgery-detection" rel="noopener" target="_blank" style="margin-right:20px">VIEW ON GITHUB ↗</a><a class="lk" href="https://signature-forgery-check.streamlit.app/" rel="noopener" target="_blank">LIVE DEMO ↗</a></div></div></div>
-</div>
+      <summary aria-expanded="false"><span class="ac">P.05</span><span class="at">Signature Forgery Detection</span><span class="ao">Siamese CNN verification service with encrypted templates, FastAPI backend, and Docker setup.</span><span class="ak">ML / BIOMETRICS</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div class="statrow">
+          <div class="stat"><b><span class="cu" data-to="0.30" data-dec="2" data-suf="">0.30</span></b><span>DEFAULT SIMILARITY THRESHOLD</span></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">Compares a reference and test signature (drawn or uploaded) using a PyTorch Siamese CNN to compute embedding similarity against a configurable verification threshold.</p></div></div>
+          <div class="kv"><div class="kl">ARCHITECTURE</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ BACKEND</span> — FastAPI verification endpoint, template encryption, and Dockerized deployment</div>
+            <div><span style="color:var(--acc2)">▸ SCOPE &amp; NEXT</span> — Hosted demo runs a lightweight <code class="icod">fast_cnn</code> checkpoint with an adjustable 0.30 threshold; next step is multi-writer ROC calibration on a larger benchmark dataset</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Built during the MAHE–ISAC Cybersecurity &amp; AI internship (2025). Live demo runs on Streamlit Community Cloud (~20s wake-up).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">PyTorch</span><span class="ib tx">Siamese CNN</span><span class="ib tx">FastAPI</span><span class="ib tx">Docker</span><span class="ib tx">Streamlit</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/signature-forgery-detection" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a><a class="lk" href="https://signature-forgery-check.streamlit.app/" rel="noopener" target="_blank">LIVE DEMO ↗</a></div></div>
+        </div>
+        <figure class="shot"><img src="assets/signature-live-app.png" alt="Screenshot of the live signature verification app showing reference and test signature panels with a 0.30 similarity threshold" width="1280" height="672" loading="lazy"><figcaption>LIVE APP SCREENSHOT — REFERENCE VS. TEST SIGNATURE COMPARISON PANEL (CLICK TO ZOOM)</figcaption></figure>
+      </div>
     </details>
-    <details class="arc" id="robotics" data-cat="systems">
-      <summary><span class="ac">P.12</span><span class="at">Arduino Robotic Arm and Mobile Vehicle</span><span class="ao">A servo-driven arm on a motorised base, driven over Bluetooth.</span><span class="ak">EMBEDDED</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">An arm that picks up 3 cm cubes and puts them in a target box, mounted on a mobile base so it can drive to the pick position.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ ARM</span> — servo joints with a parallel gripper, about 35 cm of reach</div><div><span style="color:var(--acc2)">▸ KINEMATICS</span> — forward and inverse kinematics worked out in MATLAB</div><div><span style="color:var(--acc2)">▸ BASE</span> — differential drive on DC motors through L298N drivers</div><div><span style="color:var(--acc2)">▸ CONTROL</span> — an Android app sends the commands over Bluetooth</div><div><span style="color:var(--acc2)">▸ MY PART</span> — wiring, servo and motor control, and troubleshooting — most of the hands-on build</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Robotics Applications course project, team of five (2026)</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">ARDUINO</span><span class="ib tx">SERVO MOTORS</span><span class="ib tx">L298N</span><span class="ib tx">BLUETOOTH</span><span class="ib tx">MATLAB</span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><div class="lt">COURSE PROJECT — NO PUBLIC REPOSITORY</div></div></div></div>
-</div>
+
+    <!-- P.06 Multi-Aspect Sentiment Agent -->
+    <details class="arc" id="deepx" data-cat="ml">
+      <summary aria-expanded="false"><span class="ac">P.06</span><span class="at">Arabic Multi-Aspect Sentiment Agent</span><span class="ao">Fine-tuned MARBERTv2 NLP pipeline placing 30th of 150 teams (Top 20%) at DeepX AI Competition.</span><span class="ak">ML / NLP</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div class="statrow">
+          <div class="stat"><b><span class="cu" data-to="30" data-dec="0" data-suf="th">30th</span></b><span>OF 150 TEAMS (TOP 20%)</span></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">An Arabic aspect-based sentiment analysis (ABSA) model that identifies distinct aspects inside a single review and scores polarity per aspect rather than flattening the whole sentence.</p></div></div>
+          <div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ MODEL</span> — Fine-tuned MARBERTv2 transformer tailored for Arabic text</div>
+            <div><span style="color:var(--acc2)">▸ RESULT</span> — 30th place out of 150 competing teams (Top 20%) in a 3-person team</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">DeepX AI Competition, Nile University (2025).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">MARBERTv2</span><span class="ib tx">PyTorch</span><span class="ib tx">scikit-learn</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/deepx-arabic-absa" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a></div></div>
+        </div>
+      </div>
     </details>
+
+    <!-- P.07 AI-Driven HPC Cluster Scheduler -->
+    <details class="arc" id="privgrad" data-cat="ml">
+      <summary aria-expanded="false"><span class="ac">P.07</span><span class="at">AI-Driven HPC Cluster Scheduler</span><span class="ao">Graduation project (team of 5): PPO reinforcement-learning HPC scheduling platform with FastAPI and React.</span><span class="ak">ML / RL</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">An HPC cluster job-scheduling platform using a PPO reinforcement-learning agent to learn job-placement policies aimed at reducing queue wait time and improving node utilization.</p></div></div>
+          <div class="kv"><div class="kl">ARCHITECTURE</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ AGENT</span> — PPO (Stable-Baselines3) in a gym-style cluster environment</div>
+            <div><span style="color:var(--acc2)">▸ PLATFORM</span> — Scheduler core, FastAPI REST API, Celery + Redis workers, React + TypeScript dashboard</div>
+            <div><span style="color:var(--acc2)">▸ ROLE</span> — Team graduation project (5 members)</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">B.Sc. Graduation Project — team of 5 (2026).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">Stable-Baselines3</span><span class="ib tx">FastAPI</span><span class="ib tx">Celery</span><span class="ib tx">Redis</span><span class="ib tx">React / TS</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><div class="lt">PRIVATE REPOSITORY — TEAM GRADUATION PROJECT</div></div></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- P.08 Poem Generator (LSTM) -->
     <details class="arc" id="poem-lstm" data-cat="ml">
-      <summary><span class="ac">P.13</span><span class="at">Poem Generator (LSTM)</span><span class="ao">A word-level LSTM that continues a poem from a seed line.</span><span class="ak">ML / NLP</span><span class="ax" aria-hidden="true">+</span></summary>
-      <div class="ab pjb">
-<div class="statrow"><div class="stat"><b><span class="cu" data-to="145" data-dec="0" data-suf="">145</span></b><span>TEST PERPLEXITY</span></div><div class="stat"><b><span class="cu" data-to="235" data-dec="0" data-suf="">235</span></b><span>NO-CONTEXT BASELINE</span></div><div class="stat"><b><span class="cu" data-to="21.9" data-dec="1" data-suf="%">21.9%</span></b><span>NEXT-WORD ACCURACY</span></div></div>
-<div><div class="kv"><div class="kl">WHAT IT DOES</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.8)">Given the last 20 words, a word-level LSTM predicts the next word and samples from that prediction, one word at a time, to continue a poem.</p></div></div><div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6"><div><span style="color:var(--acc2)">▸ DATA</span> — 573 poems, about 99k words, split by poem so no poem appears in two sets</div><div><span style="color:var(--acc2)">▸ MODEL</span> — embedding 128, LSTM 256, 2.7M parameters, early stopping at epoch 2</div><div><span style="color:var(--acc2)">▸ RESULT</span> — beats the no-context baseline (145 vs 235 perplexity), 21.9% next-word accuracy</div><div><span style="color:var(--acc2)">▸ LIMIT</span> — the text is not coherent poetry — a small model on a small dataset</div></div></div></div></div>
-<div><div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.75)">Personal project — trained on 573 poems from a free public dataset</p></div></div><div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">PYTHON</span><span class="ib tx">PYTORCH</span><span class="ib tx">LSTM</span></div></div></div><div class="kv"><div class="kl">LINK</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/poem-lstm-project" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a></div></div></div>
-</div>
+      <summary aria-expanded="false"><span class="ac">P.08</span><span class="at">Poem Generator (LSTM)</span><span class="ao">2.7M-parameter word-level PyTorch LSTM with strict poem-level train/test splitting.</span><span class="ak">ML / NLP</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div class="statrow">
+          <div class="stat"><b><span class="cu" data-to="145" data-dec="0" data-suf="">145</span></b><span>TEST PERPLEXITY</span></div>
+          <div class="stat"><b><span class="cu" data-to="235" data-dec="0" data-suf="">235</span></b><span>NO-CONTEXT BASELINE</span></div>
+          <div class="stat"><b><span class="cu" data-to="21.9" data-dec="1" data-suf="%">21.9%</span></b><span>NEXT-WORD ACCURACY</span></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">Word-level PyTorch language model trained on 573 poems (~99k words) that samples continuations from a 20-word sliding context window.</p></div></div>
+          <div class="kv"><div class="kl">KEY POINTS</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ DATA HYGIENE</span> — Poem-level train/val/test split preventing sequence leakage across sets</div>
+            <div><span style="color:var(--acc2)">▸ BENCHMARK</span> — 145 test perplexity vs. 235 no-context baseline (38% perplexity reduction), 21.9% next-word accuracy</div>
+            <div><span style="color:var(--acc2)">▸ SCOPE &amp; NEXT</span> — Lightweight 2.7M-parameter baseline (128 embed / 256 hidden); scaling coherence requires subword tokenization and a larger corpus</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Personal deep-learning fundamentals project built from scratch in PyTorch.</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">PyTorch</span><span class="ib tx">LSTM</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><a class="lk" href="https://github.com/Dolphiny-1412/poem-lstm-project" rel="noopener" target="_blank">VIEW ON GITHUB ↗</a></div></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- P.09 SysMonitor -->
+    <details class="arc" id="sysmonitor" data-cat="systems">
+      <summary aria-expanded="false"><span class="ac">P.09</span><span class="at">SysMonitor</span><span class="ao">Real-time CPU, GPU, and thermal telemetry monitor with desktop GUI, Chart.js web dashboard, and Docker setup.</span><span class="ak">SYSTEMS</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">Monitors CPU load, GPU utilization, and system temperatures in real time, exporting structured Markdown health reports alongside live telemetry visualizations.</p></div></div>
+          <div class="kv"><div class="kl">ARCHITECTURE</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ INTERFACES</span> — Desktop GUI and live Chart.js web dashboard</div>
+            <div><span style="color:var(--acc2)">▸ REPORTING &amp; OPS</span> — Automated Markdown diagnostics reports and Docker containerization</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Collaborative systems monitoring project (2024).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Python</span><span class="ib tx">Bash</span><span class="ib tx">Docker</span><span class="ib tx">Chart.js</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><div class="lt">TEAM REPOSITORY (2024)</div></div></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- P.10 Arduino Robotic Arm & Mobile Vehicle -->
+    <details class="arc" id="robotics" data-cat="systems">
+      <summary aria-expanded="false"><span class="ac">P.10</span><span class="at">Arduino Robotic Arm &amp; Mobile Vehicle</span><span class="ao">6-DOF servo arm mounted on a Bluetooth-controlled differential-drive base with MATLAB kinematics.</span><span class="ak">EMBEDDED</span><span class="ax" aria-hidden="true">+</span></summary>
+      <div class="pjb">
+        <div>
+          <div class="kv"><div class="kl">OVERVIEW</div><div class="kc"><p style="margin:0;max-width:560px;font-size:1rem;line-height:1.7;color:rgba(var(--ink-rgb),.82)">A 6-DOF servo robotic arm (~35 cm reach, parallel gripper) mounted on an L298N differential-drive mobile chassis to drive to 3 cm target cubes, pick them up, and place them in a collection box.</p></div></div>
+          <div class="kv"><div class="kl">MY CONTRIBUTION</div><div class="kc"><div style="display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65">
+            <div><span style="color:var(--acc2)">▸ HARDWARE &amp; CONTROL</span> — Led hands-on circuit wiring, Arduino servo/DC-motor firmware control, and hardware debugging</div>
+            <div><span style="color:var(--acc2)">▸ KINEMATICS &amp; COMMS</span> — Forward/inverse kinematics modeled in MATLAB; controlled over Bluetooth from an Android app</div>
+          </div></div></div>
+        </div>
+        <div>
+          <div class="kv"><div class="kl">CONTEXT</div><div class="kc"><p style="margin:0;font-size:.92rem;line-height:1.6;color:rgba(var(--ink-rgb),.76)">Robotics Applications university project, team of 5 (May 2026).</p></div></div>
+          <div class="kv"><div class="kl">STACK</div><div class="kc"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ib tx">Arduino</span><span class="ib tx">Servo &amp; DC Motors</span><span class="ib tx">L298N</span><span class="ib tx">Bluetooth</span><span class="ib tx">MATLAB</span></div></div></div>
+          <div class="kv"><div class="kl">LINKS</div><div class="kc"><div class="lt">HARDWARE COURSE PROJECT — NO PUBLIC REPO</div></div></div>
+        </div>
+      </div>
     </details>
 
   </div>
 </main>
-<footer style="padding:5vh var(--gx);border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em">
+
+<footer style="padding:22px var(--gx);border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:rgba(var(--ink-rgb),.72)">
   <span>© 2026 YOUSSOF AHMED ALY</span>
+  <span style="display:inline-flex;gap:18px;align-items:center"><a href="index.html#contact" style="color:var(--ink);border-bottom:1px solid var(--acc);padding:6px 0">CONTACT ▸</a><a href="Youssof-Ahmed-Aly-CV.pdf" target="_blank" rel="noopener" style="color:var(--acc);padding:6px 0">CV PDF ↗</a></span>
 </footer>
-<script>
-(function(){
-var T={
-blueprint:{n:'Blueprint',paper:'#F4F2EA',card:'#FDFCF7',card2:'#EFEDE3',ink:'#141821',acc:'#0FA893',acc2:'#3B4A9F',accl:'#2DD4BF'},
-midnight:{n:'Midnight',paper:'#0A0E14',card:'#101B2E',card2:'#0C1422',ink:'#F2F1EC',acc:'#00E5C7',acc2:'#7C8CFF',accl:'#00E5C7'},
-terminal:{n:'Terminal',paper:'#070B08',card:'#0E1711',card2:'#0A110C',ink:'#D6F5DD',acc:'#3DFF7A',acc2:'#FFB000',accl:'#3DFF7A'},
-editorial:{n:'Editorial',paper:'#FAF6EE',card:'#FFFFFF',card2:'#F1EBDD',ink:'#1C1B19',acc:'#C8452D',acc2:'#2F5D50',accl:'#E0634A'},
-dusk:{n:'Dusk',paper:'#15112B',card:'#1F1940',card2:'#191436',ink:'#F1ECFF',acc:'#FF6AC1',acc2:'#9D8CFF',accl:'#FF6AC1'},
-forest:{n:'Forest',paper:'#EFE9DB',card:'#F8F4EA',card2:'#E7E0CE',ink:'#1E2A22',acc:'#2F7D5B',acc2:'#B7791F',accl:'#5BD1A0'}};
-var rgb=function(h){h=h.replace('#','');return parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)};
-var cur=T.dusk,R=document.documentElement.style;
-var HEX={'#141821':'ink','#f4f2ea':'paper','#fdfcf7':'card','#efede3':'card2','#0fa893':'acc','#3b4a9f':'acc2','#2dd4bf':'accl'};
-var RG={'20,24,33':'ink','15,168,147':'acc','59,74,159':'acc2','244,242,234':'paper'};
-function map(v){if(typeof v!=='string')return v;var k=HEX[v.toLowerCase()];if(k)return cur[k];
-return v.replace(/rgba\((20,24,33|15,168,147|59,74,159|244,242,234),/,function(s,g){return 'rgba('+rgb(cur[RG[g]])+','});}
-window.__wrapCtx=function(ctx){['fillStyle','strokeStyle'].forEach(function(p){var d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,p);
-Object.defineProperty(ctx,p,{configurable:true,get:function(){return d.get.call(this)},set:function(v){d.set.call(this,map(v))}});});};
-function apply(k){cur=T[k];['paper','card','card2','ink','acc','acc2','accl'].forEach(function(c){R.setProperty('--'+c,cur[c])});
-R.setProperty('--ink-rgb',rgb(cur.ink));R.setProperty('--acc-rgb',rgb(cur.acc));R.setProperty('--acc2-rgb',rgb(cur.acc2));R.setProperty('--paper-rgb',rgb(cur.paper));
-try{localStorage.setItem('pf-theme2',k)}catch(e){}
-document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeBtn===k))});}
-window.addEventListener('DOMContentLoaded',function(){
-var box=document.createElement('div');box.className='themebox';
-var panel=document.createElement('div');panel.hidden=true;panel.className='themepanel';
-Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.themeBtn=k;
-b.style.cssText='display:flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1.5px solid transparent;padding:6px 8px;font:inherit;letter-spacing:inherit;cursor:pointer;text-align:left;width:100%';
-b.innerHTML='<span style="display:inline-flex;border:1px solid var(--ink)"><i style="width:10px;height:14px;background:'+T[k].paper+'"></i><i style="width:10px;height:14px;background:'+T[k].acc+'"></i><i style="width:10px;height:14px;background:'+T[k].acc2+'"></i></span>'+T[k].n.toUpperCase();
-b.onclick=function(){apply(k)};panel.appendChild(b)});
-var t=document.createElement('button');t.type='button';t.className='themebtn';t.textContent='◐ THEME';t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Theme');
-t.onclick=function(){var open=panel.hidden;panel.hidden=!open;panel.style.display=open?'flex':'none';t.setAttribute('aria-expanded',String(open));
-if(open){var mp=document.getElementById('mnav');if(mp)mp.classList.remove('open');var nb=document.getElementById('navtoggle');if(nb)nb.setAttribute('aria-expanded','false')}};
-var mqT=window.matchMedia('(max-width:600px)');function fitT(){if(mqT.matches){t.textContent='\u25D0';t.setAttribute('aria-label','Theme')}else{t.textContent='\u25D0 THEME';t.setAttribute('aria-label','Theme')}}fitT();if(mqT.addEventListener)mqT.addEventListener('change',fitT);
-panel.style.display='none';
-box.appendChild(panel);box.appendChild(t);
-var host=document.getElementById('themewrap');
-if(host){host.appendChild(box)}else{document.body.appendChild(box)}
-var s='dusk';try{s=localStorage.getItem('pf-theme2')||s}catch(e){}apply(T[s]?s:'dusk');});
-})();
-</script>
-<script>
-(function(){
-var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.documentElement.classList.add('js');
-function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
-ready(function(){
-  var rows=[].slice.call(document.querySelectorAll('.arc')),chips=[].slice.call(document.querySelectorAll('.chip'));
-  function visible(){return rows.filter(function(r){return r.style.display!=='none'})}
-  /* rows slide in as they enter the screen */
-  if(!rm&&'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.transitionDelay=(n++*80)+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -5% 0px'});
-    rows.forEach(function(r){io.observe(r)});
-  }else rows.forEach(function(r){r.classList.add('in')});
-  /* open / close with a height animation and a staggered reveal of the content */
-  function stop(c){c.getAnimations().forEach(function(a){a.cancel()})}
-  function openRow(d){
-    if(d.open)return;d.open=true;d.classList.add('in');if(rm)return;
-    var c=d.querySelector('.ab');stop(c);var cs=getComputedStyle(c),h=c.offsetHeight,pt=cs.paddingTop,pb=cs.paddingBottom;
-    c.style.overflow='hidden';c.style.boxSizing='border-box';
-    var a=c.animate([{height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0},{height:h+'px',paddingTop:pt,paddingBottom:pb,opacity:1}],{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'});
-    a.onfinish=a.oncancel=function(){c.style.overflow='';c.style.boxSizing=''};
-    [].slice.call(c.querySelectorAll(':scope > div > *, :scope > figure')).forEach(function(k,i){
-      k.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:480,delay:140+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
-  }
-  function closeRow(d){
-    if(!d.open)return;if(rm){d.open=false;return}
-    var c=d.querySelector('.ab');stop(c);var cs=getComputedStyle(c),h=c.offsetHeight;
-    c.style.overflow='hidden';c.style.boxSizing='border-box';
-    var a=c.animate([{height:h+'px',paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,opacity:1},{height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0}],{duration:320,easing:'cubic-bezier(.4,0,.2,1)'});
-    a.onfinish=function(){d.open=false;c.style.overflow='';c.style.boxSizing=''};
-  }
-  rows.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();if(d.open)closeRow(d);else openRow(d)})});
-  /* filters: rows that stay visible re-enter one after another */
-  chips.forEach(function(c){c.addEventListener('click',function(){var f=c.dataset.filter;
-    chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});
-    rows.forEach(function(r){r.style.display=(f==='all'||r.dataset.cat===f)?'':'none'});
-    if(!rm)visible().forEach(function(r,i){r.classList.add('in');r.animate([{opacity:0,transform:'translateX(-18px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})})});
-  document.getElementById('expand').addEventListener('click',function(){visible().forEach(function(r,i){setTimeout(function(){openRow(r)},rm?0:i*110)})});
-  document.getElementById('collapse').addEventListener('click',function(){rows.forEach(function(r,i){setTimeout(function(){closeRow(r)},rm?0:i*40)})});
-  function openHash(){var id=location.hash.slice(1),el=id&&document.getElementById(id);if(el&&el.classList.contains('arc')){el.classList.add('in');el.scrollIntoView();setTimeout(function(){openRow(el);setTimeout(function(){el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},rm?0:560)},rm?0:420)}}
-  openHash();window.addEventListener('hashchange',openHash);
-});})();
-</script>
-<script>
-(function(){
-var U=28,timer=null,seen=[],boxSeen=[],cvs=document.createElement('canvas').getContext('2d');
-function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
-function num(v){return parseFloat(v)||0}
-function offsetOf(el){var dx=0,dy=0;for(var a=el;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement){var t=getComputedStyle(a).transform;if(t&&t!=='none'){try{var m=new DOMMatrix(t);dx+=m.m41;dy+=m.m42}catch(e){}}}return {x:dx,y:dy}}
-function ownText(el){for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.trim())return true}return false}
-function run(){
-  var skip='nav,button,.ib,.chip,.xbtn,svg,canvas,script,style,#toast,.cur,#mq1,#mq2,[data-screen-label="Marquee"]';
-  seen.forEach(function(e){e.style.translate='';if(e.__lh0!==undefined)e.style.lineHeight=e.__lh0});seen=[];
-  boxSeen.forEach(function(e){e.style.translate='';e.style.minHeight=e.__mh0||''});boxSeen=[];
-  if(window.innerWidth<=900)return; // stacked single-column layouts are tight; decorative snapping can push neighbours into each other
-  var cand=[].slice.call(document.body.querySelectorAll('div,p,h1,h2,h3,li,span,summary,a')).filter(function(el){
-    if(el.closest(skip))return false;
-    if(!(ownText(el)||el.classList.contains('tl')))return false;
-    var cs=getComputedStyle(el);
-    if(cs.display!=='block'&&cs.display!=='list-item')return false;
-    if(cs.position==='fixed'||cs.position==='absolute')return false;
-    if(num(cs.paddingTop)+num(cs.paddingBottom)+num(cs.borderTopWidth)+num(cs.borderBottomWidth)>0)return false;
-    return true});
-  var info=cand.map(function(el){var cs=getComputedStyle(el),fs=num(cs.fontSize),lh=cs.lineHeight==='normal'?fs*1.2:num(cs.lineHeight);
-    var T=Math.max(U,Math.round(lh/U)*U);if(T<0.9*fs)T=Math.ceil(0.9*fs/U)*U;return {el:el,T:T}});
-  info.forEach(function(i){if(i.el.__lh0===undefined)i.el.__lh0=i.el.style.lineHeight;i.el.style.lineHeight=i.T+'px'});
-  // boxes and rule lines: horizontal borders
-  var boxes=[].slice.call(document.body.querySelectorAll('div,section,article,details,aside,header,footer,main,li,ul')).filter(function(el){
-    if(el.hasAttribute('data-grid-box'))return true;
-    if(el.closest('nav,.ib,.chip,button,#toast,svg,[data-screen-label="Marquee"]'))return false;
-    var cs=getComputedStyle(el);
-    if(cs.display.indexOf('inline')===0||cs.position==='fixed'||cs.position==='absolute')return false;
-    return num(cs.borderTopWidth)>0||num(cs.borderBottomWidth)>0});
-  // boxes with a top and a bottom border get a height that is a multiple of the grid (inner boxes first)
-  boxes.slice().reverse().forEach(function(el){var cs=getComputedStyle(el);
-    if(!(num(cs.borderTopWidth)>0&&num(cs.borderBottomWidth)>0))return;
-    var H=el.getBoundingClientRect().height,rem=H%U;if(rem<0.5||U-rem<0.5)return;
-    var target=Math.ceil(H/U)*U,extra=cs.boxSizing==='border-box'?0:num(cs.paddingTop)+num(cs.paddingBottom)+num(cs.borderTopWidth)+num(cs.borderBottomWidth);
-    if(el.__mh0===undefined)el.__mh0=el.style.minHeight;el.style.minHeight=(target-extra)+'px';boxSeen.push(el)});
-  var sy=window.scrollY,sx=window.scrollX,items=[],rowDone=[];
-  boxes.forEach(function(el){var r=el.getBoundingClientRect();if(!r.width&&!r.height)return;var cs=getComputedStyle(el),o=offsetOf(el),bt=num(cs.borderTopWidth),bb=num(cs.borderBottomWidth);
-    var edge=(bt>0||bb===0)?r.top+sy-o.y:r.bottom+sy-o.y-bb;
-    if(el.__mh0===undefined)el.__mh0=el.style.minHeight;if(boxSeen.indexOf(el)<0)boxSeen.push(el);
-    items.push({tgt:el,el:null,dx:0,dy:Math.round(Math.round(edge/U)*U-edge)})});
-  info.forEach(function(i){var el=i.el,r=el.getBoundingClientRect();if(!r.width&&!r.height)return;
-    var cs=getComputedStyle(el),o=offsetOf(el),fs=num(cs.fontSize),left=r.left+sx-o.x+num(cs.borderLeftWidth)+num(cs.paddingLeft),top=r.top+sy-o.y+num(cs.borderTopWidth)+num(cs.paddingTop);
-    var dy=0,dx=0;
-    if(cvs&&cvs.measureText){cvs.font=cs.fontStyle+' '+cs.fontWeight+' '+fs+'px '+cs.fontFamily;var m=cvs.measureText('Hg');
-      if(m.fontBoundingBoxAscent!==undefined){var base=top+(i.T-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent;dy=Math.round((base-0.3)/U)*U-base}}
-    if((cs.textAlign==='start'||cs.textAlign==='left')&&cs.direction==='ltr'){dx=Math.round(left/U)*U-left}
-    var tgt=el,p=el.parentElement,pcs=p?getComputedStyle(p):null;
-    if(pcs&&pcs.display==='flex'&&pcs.flexDirection.indexOf('row')===0&&num(pcs.paddingTop)+num(pcs.paddingBottom)+num(pcs.borderTopWidth)+num(pcs.borderBottomWidth)===0){
-      if(rowDone.indexOf(p)>=0)return;rowDone.push(p);tgt=p;
-      var pr=p.getBoundingClientRect(),po=offsetOf(p),pl=pr.left+sx-po.x+num(pcs.borderLeftWidth)+num(pcs.paddingLeft);
-      dx=(pcs.justifyContent==='center'||pcs.justifyContent==='flex-end'||pcs.justifyContent==='end')?0:Math.round(pl/U)*U-pl;
-    }else if(p&&p.children.length===1&&pcs.overflow!=='visible')tgt=p;
-    items.push({tgt:tgt,el:el,dx:Math.round(dx),dy:Math.round(dy)})});
-  var cr=[];[].slice.call(document.querySelectorAll('.ib')).forEach(function(c){var p=c.parentElement;if(p&&cr.indexOf(p)<0&&!p.closest('nav'))cr.push(p)});
-  cr.forEach(function(p){var r=p.getBoundingClientRect();if(!r.width&&!r.height)return;
-    var o=offsetOf(p),cs=getComputedStyle(p),left=r.left+sx-o.x+num(cs.paddingLeft)+num(cs.borderLeftWidth),top=r.top+sy-o.y,cand=null;
-    items.forEach(function(i){if(!i.el||i.tgt===p||!(i.el.compareDocumentPosition(p)&4)||i.el.contains(p))return;if(!cand||(cand.el.compareDocumentPosition(i.el)&4))cand=i});
-    var dy=cand?cand.dy:Math.round(top/U)*U-top,dx=Math.round(left/U)*U-left;
-    items.push({tgt:p,el:null,dx:Math.round(dx),dy:Math.round(dy)})});
-  var map=new Map();items.forEach(function(i){map.set(i.tgt,i)});
-  items.forEach(function(i){var a=i.tgt.parentElement,anc=null;while(a){if(map.has(a)){anc=map.get(a);break}a=a.parentElement}
-    var ax=anc?anc.dx:0,ay=anc?anc.dy:0,nv=(i.dx-ax).toFixed(2)+'px '+(i.dy-ay).toFixed(2)+'px',pv=i.tgt.__tx;i.tgt.style.translate=nv;i.tgt.__tx=nv;
-    if(window.__snapAnimate&&pv&&pv!==nv&&i.tgt.animate&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){try{i.tgt.animate([{translate:pv},{translate:nv}],{duration:240,easing:'ease-out'})}catch(e){}}
-    if(i.el)i.el.setAttribute('data-g','1');if(seen.indexOf(i.tgt)<0&&boxSeen.indexOf(i.tgt)<0)seen.push(i.tgt)});
-  setTimeout(function(){if(window.__fixCursor)window.__fixCursor()},340);
-}
-window.__fixCursor=function(){var c=document.querySelector('.cur');if(!c)return;var r=c.getBoundingClientRect(),base=r.bottom+window.scrollY,g=Math.round(base/U)*U;c.style.setProperty('--cd',(g+1-base)+'px')};
-function schedule(){clearTimeout(timer);timer=setTimeout(run,90)}
-setTimeout(function(){window.__snapAnimate=true},1800);
-ready(function(){
-  schedule();window.addEventListener('load',schedule);window.addEventListener('resize',schedule);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
-  document.addEventListener('toggle',schedule,true);
-  if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.body);
-  window.__snapGrid=run;
-});})();
-</script>
-<script id="demo-motion-js">
-(function(){
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-document.documentElement.classList.add('js-motion');
-function count(el){var to=parseFloat(el.dataset.to),d=+el.dataset.dec||0,suf=el.dataset.suf||'',t0=null,dur=1100;
-function f(t){if(t0===null)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(d)+suf;if(p<1)requestAnimationFrame(f);else el.textContent=to.toFixed(d)+suf}
-requestAnimationFrame(f)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');el.querySelectorAll('.cu').forEach(count);io.unobserve(el)})},{threshold:.25});
-document.querySelectorAll('.shot,.statrow').forEach(function(el){io.observe(el)});
-})();
-</script>
+
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-labelledby="lbcap" aria-hidden="true" hidden>
+  <div class="lb-box">
+    <div class="lb-bar"><span id="lbcap">SCREENSHOT</span><button type="button" class="lb-close" id="lbclose">CLOSE ✕</button></div>
+    <img id="lbimg" alt="">
+  </div>
+</div>
 
 <script>
 (function(){
-  var btn=document.getElementById('navtoggle'), panel=document.getElementById('mnav');
-  function closeMenu(){ if(panel){panel.classList.remove('open')} if(btn){btn.setAttribute('aria-expanded','false')} }
-  function closeTheme(){
-    var tp=document.querySelector('.themepanel');
-    if(tp&&!tp.hidden){tp.hidden=true;tp.style.display='none';var tb=document.querySelector('.themebtn');if(tb)tb.setAttribute('aria-expanded','false')}
+  var T={
+    blueprint:{n:'Blueprint',paper:'#F4F2EA',card:'#FDFCF7',card2:'#EFEDE3',ink:'#141821',acc:'#0A7A6B',acc2:'#3B4A9F',accl:'#0A7A6B'},
+    midnight:{n:'Midnight',paper:'#0A0E14',card:'#101B2E',card2:'#0C1422',ink:'#F2F1EC',acc:'#00E5C7',acc2:'#7C8CFF',accl:'#00E5C7'},
+    terminal:{n:'Terminal',paper:'#070B08',card:'#0E1711',card2:'#0A110C',ink:'#D6F5DD',acc:'#3DFF7A',acc2:'#FFB000',accl:'#3DFF7A'},
+    editorial:{n:'Editorial',paper:'#FAF6EE',card:'#FFFFFF',card2:'#F1EBDD',ink:'#1C1B19',acc:'#B83B24',acc2:'#2F5D50',accl:'#B83B24'},
+    dusk:{n:'Dusk',paper:'#15112B',card:'#1F1940',card2:'#191436',ink:'#F1ECFF',acc:'#FF6AC1',acc2:'#9D8CFF',accl:'#FF6AC1'},
+    forest:{n:'Forest',paper:'#EFE9DB',card:'#F8F4EA',card2:'#E7E0CE',ink:'#1E2A22',acc:'#246648',acc2:'#87540F',accl:'#246648'}
+  };
+  var rgb=function(h){h=h.replace('#','');return parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)};
+  var R=document.documentElement.style;
+  function apply(k){
+    var cur=T[k];
+    ['paper','card','card2','ink','acc','acc2','accl'].forEach(function(c){R.setProperty('--'+c,cur[c])});
+    R.setProperty('--ink-rgb',rgb(cur.ink));R.setProperty('--acc-rgb',rgb(cur.acc));R.setProperty('--acc2-rgb',rgb(cur.acc2));R.setProperty('--paper-rgb',rgb(cur.paper));
+    var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',cur.paper);
+    try{localStorage.setItem('pf-theme2',k)}catch(e){}
+    document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeBtn===k))});
   }
-  if(btn&&panel){
-    btn.addEventListener('click',function(){
-      var open=!panel.classList.contains('open');
-      if(open){closeTheme()}
-      panel.classList.toggle('open',open);
-      btn.setAttribute('aria-expanded',String(open));
+  window.addEventListener('DOMContentLoaded',function(){
+    var box=document.createElement('div');box.className='themebox';
+    var panel=document.createElement('div');panel.hidden=true;panel.className='themepanel';panel.style.display='none';
+    Object.keys(T).forEach(function(k){
+      var b=document.createElement('button');b.type='button';b.dataset.themeBtn=k;
+      b.style.cssText='display:flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1.5px solid transparent;padding:8px 10px;font:inherit;letter-spacing:inherit;cursor:pointer;text-align:left;width:100%';
+      b.innerHTML='<span style="display:inline-flex;border:1px solid var(--ink)"><i style="width:10px;height:14px;background:'+T[k].paper+'"></i><i style="width:10px;height:14px;background:'+T[k].acc+'"></i><i style="width:10px;height:14px;background:'+T[k].acc2+'"></i></span>'+T[k].n.toUpperCase();
+      b.onclick=function(){apply(k);panel.hidden=true;panel.style.display='none';t.setAttribute('aria-expanded','false')};
+      panel.appendChild(b);
     });
-    panel.addEventListener('click',function(e){ if(e.target.closest('a'))closeMenu(); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape'){closeMenu();closeTheme()} });
-    var mq=window.matchMedia('(min-width:901px)');
-    var onMq=function(){ if(mq.matches)closeMenu(); };
-    if(mq.addEventListener)mq.addEventListener('change',onMq); else if(mq.addListener)mq.addListener(onMq);
-  }
+    var t=document.createElement('button');t.type='button';t.className='themebtn';t.textContent='◐ THEME';t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Choose color theme');
+    t.onclick=function(){
+      var open=panel.hidden;panel.hidden=!open;panel.style.display=open?'flex':'none';t.setAttribute('aria-expanded',String(open));
+      if(open){var mp=document.getElementById('mnav');if(mp)mp.classList.remove('open');var nb=document.getElementById('navtoggle');if(nb){nb.setAttribute('aria-expanded','false');nb.setAttribute('aria-label','Open menu')}}
+    };
+    var mqT=window.matchMedia('(max-width:600px)');
+    function fitT(){t.textContent=mqT.matches?'\u25D0':'\u25D0 THEME'}
+    fitT();if(mqT.addEventListener)mqT.addEventListener('change',fitT);
+    box.appendChild(panel);box.appendChild(t);
+    var host=document.getElementById('themewrap');if(host)host.appendChild(box);
+    var s='dusk';try{s=localStorage.getItem('pf-theme2')||s}catch(e){}apply(T[s]?s:'dusk');
+    document.addEventListener('click',function(e){if(!box.contains(e.target)&&!panel.hidden){panel.hidden=true;panel.style.display='none';t.setAttribute('aria-expanded','false')}});
+  });
+})();
+</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('DOMContentLoaded',function(){
+    var rows=Array.from(document.querySelectorAll('.arc'));
+    var chips=Array.from(document.querySelectorAll('.chip'));
+    var expBtn=document.getElementById('expand');
+    var colBtn=document.getElementById('collapse');
+    function visible(){return rows.filter(function(r){return r.style.display!=='none'})}
+    function syncExpandState(){
+      var v=visible();
+      var allOpen=v.length>0&&v.every(function(r){return r.open});
+      if(expBtn)expBtn.setAttribute('aria-expanded',String(allOpen));
+    }
+    function animateStats(row){
+      if(rm)return;
+      row.querySelectorAll('.cu').forEach(function(el){
+        if(el.dataset.done==='1')return;
+        el.dataset.done='1';
+        var to=parseFloat(el.dataset.to),d=+el.dataset.dec||0,suf=el.dataset.suf||'',t0=null,dur=300;
+        (function step(ts){
+          if(t0===null)t0=ts;
+          var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
+          el.textContent=(to*e).toFixed(d)+suf;
+          if(p<1)requestAnimationFrame(step);else el.textContent=to.toFixed(d)+suf;
+        })(performance.now());
+      });
+    }
+    function syncRowAria(r){
+      var s=r.querySelector('summary');
+      if(s)s.setAttribute('aria-expanded',String(!!r.open));
+    }
+    function stopAnim(c){if(c&&c.getAnimations)c.getAnimations().forEach(function(a){a.cancel()})}
+    function openRow(d){
+      if(d.open){syncRowAria(d);return}
+      d.open=true;syncRowAria(d);animateStats(d);
+      if(rm)return;
+      var c=d.querySelector('.pjb');if(!c||!c.animate)return;
+      stopAnim(c);
+      var cs=getComputedStyle(c),h=c.offsetHeight,pt=cs.paddingTop,pb=cs.paddingBottom;
+      c.style.overflow='hidden';c.style.boxSizing='border-box';
+      var a=c.animate([{height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0},{height:h+'px',paddingTop:pt,paddingBottom:pb,opacity:1}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+      a.onfinish=a.oncancel=function(){c.style.overflow='';c.style.boxSizing=''};
+    }
+    function closeRow(d){
+      if(!d.open){syncRowAria(d);return}
+      if(rm){d.open=false;syncRowAria(d);return}
+      var c=d.querySelector('.pjb');if(!c||!c.animate){d.open=false;syncRowAria(d);return}
+      stopAnim(c);
+      var cs=getComputedStyle(c),h=c.offsetHeight;
+      c.style.overflow='hidden';c.style.boxSizing='border-box';
+      var a=c.animate([{height:h+'px',paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,opacity:1},{height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0}],{duration:220,easing:'cubic-bezier(.4,0,.2,1)'});
+      a.onfinish=function(){d.open=false;syncRowAria(d);syncExpandState();c.style.overflow='';c.style.boxSizing=''};
+    }
+
+    rows.forEach(function(r){
+      syncRowAria(r);
+      var sum=r.querySelector('summary');
+      if(sum)sum.addEventListener('click',function(e){e.preventDefault();if(r.open)closeRow(r);else openRow(r);syncExpandState()});
+    });
+
+    chips.forEach(function(c){
+      c.addEventListener('click',function(){
+        var f=c.dataset.filter;
+        chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});
+        rows.forEach(function(r){r.style.display=(f==='all'||r.dataset.cat===f)?'':'none'});
+        if(!rm)visible().forEach(function(r,i){if(r.animate)r.animate([{opacity:0,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:260,delay:i*40,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
+        syncExpandState();
+      });
+    });
+
+    if(expBtn)expBtn.addEventListener('click',function(){visible().forEach(function(r,i){setTimeout(function(){openRow(r);syncExpandState()},rm?0:i*45)})});
+    if(colBtn)colBtn.addEventListener('click',function(){rows.forEach(function(r){closeRow(r)});syncExpandState()});
+
+    function openHash(){
+      var id=location.hash.slice(1),el=id&&document.getElementById(id);
+      if(el&&el.classList.contains('arc')){
+        el.style.display='';
+        openRow(el);
+        syncExpandState();
+        setTimeout(function(){el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},80);
+      }
+    }
+    openHash();
+    window.addEventListener('hashchange',openHash);
+
+    var lb=document.getElementById('lb'),lbImg=document.getElementById('lbimg'),lbCap=document.getElementById('lbcap'),lbClose=document.getElementById('lbclose');
+    var lastTrigger=null,lbHideTimer=null;
+    function openLb(img){
+      if(!lb||!lbImg)return;
+      clearTimeout(lbHideTimer);
+      lastTrigger=img;
+      lbImg.src=img.src;lbImg.alt=img.alt||'';
+      var fig=img.closest('figure'),cap=fig&&fig.querySelector('figcaption');
+      if(lbCap)lbCap.textContent=cap?cap.textContent:'SCREENSHOT';
+      lb.hidden=false;
+      lb.setAttribute('aria-hidden','false');
+      requestAnimationFrame(function(){lb.classList.add('open');if(lbClose)lbClose.focus()});
+    }
+    function closeLb(){
+      if(!lb||lb.hidden)return;
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden','true');
+      lbHideTimer=setTimeout(function(){
+        lb.hidden=true;
+        if(lbImg){lbImg.removeAttribute('src');lbImg.alt=''}
+      },rm?0:220);
+      if(lastTrigger&&lastTrigger.focus){lastTrigger.focus();lastTrigger=null}
+    }
+    document.querySelectorAll('.shot img').forEach(function(img){
+      img.setAttribute('tabindex','0');
+      img.setAttribute('role','button');
+      img.setAttribute('aria-label','Open full-size screenshot: '+(img.alt||'preview'));
+      img.addEventListener('click',function(){openLb(img)});
+      img.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}
+      });
+    });
+    if(lbClose)lbClose.addEventListener('click',closeLb);
+    if(lb)lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+    document.addEventListener('keydown',function(e){
+      if(!lb||lb.hidden)return;
+      if(e.key==='Escape'){e.preventDefault();closeLb()}
+      else if(e.key==='Tab'){
+        // Trap focus inside lightbox (single focusable control: #lbclose)
+        e.preventDefault();
+        if(lbClose)lbClose.focus();
+      }
+    });
+
+    var btn=document.getElementById('navtoggle'),panel=document.getElementById('mnav');
+    function closeMenu(){if(panel)panel.classList.remove('open');if(btn){btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu')}}
+    function closeTheme(){var tp=document.querySelector('.themepanel');if(tp&&!tp.hidden){tp.hidden=true;tp.style.display='none';var tb=document.querySelector('.themebtn');if(tb)tb.setAttribute('aria-expanded','false')}}
+    if(btn&&panel){
+      btn.addEventListener('click',function(){
+        var open=!panel.classList.contains('open');
+        if(open)closeTheme();
+        panel.classList.toggle('open',open);
+        btn.setAttribute('aria-expanded',String(open));
+        btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+      });
+      panel.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeTheme()}});
+      var mq=window.matchMedia('(min-width:901px)');
+      if(mq.addEventListener)mq.addEventListener('change',function(){if(mq.matches)closeMenu()});
+    }
+  });
 })();
 </script>
 </body>

@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://dolphiny-1412.github.io/sitemap.xml
